@@ -3,13 +3,14 @@
     --sidebar-font-color: var(--color-white);
     --sidebar-font-size: 14px;
     --sidebar-font-weight: 400;
+    --sidebar-font-transform: uppercase;
     --sidebar-active-link-color: var(--color-black);
     --sidebar-active-link-bg-color: var(--color-green);
     --sidebar-hover-link-color: var(--color-green);
 }
 
 .light-theme {
-    --sidebar-bg-color: linear-gradient(to bottom, var(--color-white) 0%, var(--grey) 100%);
+    --sidebar-bg-color: linear-gradient(to bottom, var(--color-white) 50%, var(--color-green-light) 350%);
     --sidebar-font-color: var(--color-black);
 }
 
@@ -64,10 +65,10 @@
             font-weight: var(--sidebar-font-weight, 300);
             padding: 12px 20px;
             display: block;
-            font-size: 18px;
+            font-size: var(--sidebar-font-size);
             text-align: left;
             position: relative;
-            text-transform: uppercase;
+            text-transform: var(--sidebar-font-transform);
             overflow: hidden;
 
             @media screen and (min-width: 1024px) {

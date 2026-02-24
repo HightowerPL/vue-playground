@@ -1,6 +1,12 @@
 :root {
     --modal-z-index: 9999;
-    --modal-card-bg: #fff;
+    --modal-card-bg: var(--color-black);
+    --modal-card-radius: var(--border-radius);
+    
+}
+
+.light-theme {
+  --modal-card-bg: var(--color-white)
 }
 
 .modal {
@@ -26,11 +32,12 @@
     position: relative;
     z-index: 20;
     padding: 24px;
-    background-color: var(--color-white);
+    background-color: var(--modal-card-bg);
     transition: all 0.3s ease;
     overflow: hidden;
     overflow-y: auto;
     height: auto;
+    border-radius: var(--modal-card-radius)
   }
 
   &__close {

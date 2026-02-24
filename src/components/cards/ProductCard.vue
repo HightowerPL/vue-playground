@@ -1,5 +1,5 @@
 <template>
-    <article class="product-card bg-lightBlack p-6 pb-8 flex flex-col items-start gap-4 text-white text-left">
+    <article class="card product-card bg-lightBlack p-8 flex flex-col items-start gap-4  text-left">
         <picture class="product-card__image vblock w-full relative aspect-square bg-white">
             <img
                 class="absolute top-[5%] left-[5%] w-[90%] h-[90%] object-contain object-center"
@@ -39,18 +39,20 @@ defineProps<{
 
 <style lang="scss">
 .product-card {
-    background-color: var(--color-light-black);
+    background-color: var(--color-black-transparent);
     color: var(--color-white);
     transition: background-color .3s ease;
+
     &:hover {
-        background-color: var(--color-green-light);
+        background-color: var(--color-green-lightest);
     }
+
     .light-theme & {
-        background-color: var(--color-white);
+        background-color: var(--color-white-transparent);
         color: var(--color-main);
 
         &:hover {
-            background-color: var(--color-green-light);
+            background-color: var(--color-green-lightest);
         }
     }
 }

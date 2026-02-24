@@ -58,19 +58,18 @@ const items = ref([
         name: 'General',
         path: '',
         subitems: [
-            { id: 11, name: 'Home', path: '/', icon: 'ri-home-5-fill' },
-            { id: 21, name: 'To do', path: '/todolist', icon: 'co-todoist' },
-            { id: 22, name: 'Snackbar', path: '/snack', icon: 'fa-flag' },
-            { id: 23, name: 'Cats', path: '/cats', icon: 'fa-cat' },
-            { id: 24, name: 'Form', path: '/form', icon: 'si-formstack' },
-            { id: 25, name: 'Products', path: '/products', icon: 'io-cart-sharp' },
-            { id: 26, name: 'Quotes', path: '/quotes', icon: 'bi-chat-left-quote-fill' },
-
+            { id: 110, name: 'Home', path: '/', icon: 'ri-home-5-fill' },
+            { id: 216, name: 'To do', path: '/todolist', icon: 'co-todoist' },
+            { id: 227, name: 'Snackbar', path: '/snack', icon: 'fa-flag' },
+            { id: 234, name: 'Cats', path: '/cats', icon: 'fa-cat' },
+            { id: 248, name: 'Form', path: '/form', icon: 'si-formstack' },
+            { id: 259, name: 'Products', path: '/products', icon: 'io-cart-sharp' },
+            { id: 260, name: 'Quotes', path: '/quotes', icon: 'bi-chat-left-quote-fill' },
+            { id: 142, name: 'Match', path: '/match', icon: 'io-basketball-sharp' },
         ]
     },
 ]);
 
-            // { id: 14, name: 'Match', path: '/match', icon: 'io-basketball-sharp' },
             // { id: 15, name: 'Teams', path: '/teams', icon: 'fa-people-arrows' },
             // { id: 16, name: 'Players', path: '/players', icon: 'bi-people-fill' },
 

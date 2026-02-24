@@ -7,7 +7,7 @@
 
         <iconCourt 
             id="court-icon"
-            class="w-full h-auto bg-gray-700 cursor-pointer" 
+            class="w-full h-auto cursor-pointer" 
             @click="handleCourtClick"
         />
         <div 

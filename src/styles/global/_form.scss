@@ -1,6 +1,6 @@
 :root {
     --fields-border-width: 1px;
-    --fields-border-radius: 0px;
+    --fields-border-radius: var(--border-radius);
     --fields-border-color: transparent;
     --fields-border-color-error: var(--color-rose);
     --fields-border-style: solid;
@@ -9,10 +9,15 @@
     --fields-bg-color-dark: rgba(0, 0, 0, 0.25);
     --fields-placeholder-color: var(--color-off-white);
     --fields-font-color: var(--color-white);
-    --fields-font-size: 16px;
     --fields-font-weight: 400;
-
+    --fields-padding: 12px;
+    
+    --fields-font-size: 14px;
+    --fields-label-font-family: var(--font-secondary);
+    --fields-label-weight: bold;
     --fields-label-font-color: var(--color-green);
+    --fields-label-font-transform: 'none';
+    --fields-label-margin-bottom: 4px;
 
     --select-box-select-bg: var(--fields-bg-color);
     --select-box-select-color: var(--color-white);
@@ -47,7 +52,7 @@
 
 .light-theme {
     --fields-border-color-error: var(--color-rose);
-    --fields-bg-color: var(--color-light-grey);
+    --fields-bg-color: var(--color-grey-light);
     --fields-bg-color-dark: rgba(0, 0, 0, 0.25);
     --fields-font-color: var(--color-main);
     --fields-placeholder-color: var(--color-main);
@@ -67,7 +72,7 @@
 
     --multibox-search-bg-color: var(--fields-bg-color);
 
-    --multibox-dropdown-bg-color: var(--color-light-grey);
+    --multibox-dropdown-bg-color: var(--color-grey-light);
     --multibox-dropdown-font-color: var(--color-main);
     --multibox-dropdown-border: var(--fields-border);
     --multibox-dropdown-option-hover-bg-color: var(--fields-bg-color-dark);
@@ -89,9 +94,10 @@
     &__select {
         color: var(--fields-font-color);
         border: 1px solid var(--fields-border-color);
+        border-radius: var(--fields-border-radius);
         background-color: var(--fields-bg-color);
-        padding: 12px;
         font-size: var(--fields-font-size);
+        padding: var(--fields-padding);
 
         &::placeholder {
             opacity: .5;
@@ -125,14 +131,14 @@
 
     &__label {
         display: block;
-        font-family: "Bebas Neue", serif;
-        font-weight: bold;
+        font-family: var(--fields-label-font-family);
+        font-weight: var(--fields-label-weight);
         color: var(--fields-label-font-color);
         font-size: var(--fields-font-size);
+        margin-bottom: var(--fields-label-margin-bottom);
+        text-transform: var(--fields-label-font-transform);
     }
-
 }
-
 
 .error {
     color: var(--color-error);

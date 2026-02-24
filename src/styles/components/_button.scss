@@ -3,7 +3,7 @@
     --btn-font-color: #fff;
     --btn-hover-color: rgba(0,0,0,.3);
     --btn-padding:  8px 16px 7px;
-    --btn-border-radius: 0px;
+    --btn-border-radius: var(--border-radius);
     --btn-border-size: 2px;
     --btn-font-size: 18px;
     --btn-font-family: "Bebas Neue", serif;
@@ -13,7 +13,7 @@
     position: relative;
     text-align: center;
     cursor: pointer;
-
+    overflow: hidden;
     padding: var(--btn-padding);
     font-family: var(--btn-font-family);
     font-size: var(--btn-font-size);

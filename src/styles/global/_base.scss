@@ -1,6 +1,6 @@
 :root {
-    --primary-font: "Open Sans", serif;
-    --secondary-font: "Bebas Neue", serif;
+    --font-primary: "Open Sans", serif;
+    --font-secondary: "Bebas Neue", serif;
 
     --font-bold: 700;
     --font-normal: 400;
@@ -16,7 +16,7 @@
     --main-bg-color: var(--color-secondary);
     --main-font-color: var(--color-white);
 
-    --border-radius: 0px;
+    --border-radius: 8px;
 
     --z-10:  10;
     --z-20:  20;
@@ -31,12 +31,12 @@
   }
 
   .light-theme {
-    --main-bg-color: var(--color-light-grey);
+    --main-bg-color: var(--color-grey-light);
     --main-font-color: var(--color-black)
   }
 
   html {
-    font-family: var(--primary-font);
+    font-family: var(--font-primary);
     font-weight: var(--base-font-weight);
     line-height: var(--base-line-height);
   

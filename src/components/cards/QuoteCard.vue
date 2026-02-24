@@ -1,5 +1,5 @@
 <template>
-    <article class="blockquote">
+    <article class="card blockquote">
         <blockquote class="blockquote__quote">
             <p class="">
                 {{ quote.message }}
@@ -41,11 +41,15 @@
 
 <style scoped lang="scss">
 .blockquote {
-    @apply bg-lightBlack p-10 shadow-md flex flex-col items-start gap-8 text-white text-left;
+    background-color: var(--card-bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    color: var(--card-font-color);
+    text-align: left;
+    padding: 48px;
 
-    .light-theme & {
-        @apply bg-white text-black
-    }
     &__quote {
         @apply relative;
 

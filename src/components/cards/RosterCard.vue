@@ -5,7 +5,13 @@
                 <input type="text" v-model="team.name" />
             </h2>
 
-            
+            <OutlinedButton
+                small
+                :url="`/roster/${title}`"
+                @click="$emit('edit')"
+            >
+                <v-icon name="md-modeeditoutline-round"/>
+            </OutlinedButton>
         </div>
 
         <template v-if="team.players.length > 0">
@@ -13,24 +19,23 @@
                 <thead class="roster-table__head">
                     <tr>
                         <th class="roster-table__head-cell number">NR</th>
+                        <!-- <th class="roster-table__head-cell pos">POS</th> -->
                         <th class="roster-table__head-cell name">NAME</th>
-                        <th class="roster-table__head-cell pos">POS</th>
                         <th class="roster-table__head-cell points">PTS</th>
                         <th class="roster-table__head-cell assists">AST</th>
                         <th class="roster-table__head-cell rebounds">REB</th>
-                        <!-- <th class="roster-table__head-cell on-court">On</th> -->
                     </tr>
                 </thead>
                 <tbody class="roster-table__body">
                     <tr v-for="(player, index) in team.players" :key="index">
                         <td class="roster-table__body-cell number">
-                            <input name="player_number" type="text" v-model="player.number">
+                            {{  player.number }}
                         </td>
+                        <!-- <td class="roster-table__body-cell pos">
+                            {{ player.position }}
+                        </td> -->
                         <td class="roster-table__body-cell name">
-                            <input name="player_name" type="text" v-model="player.name">
-                        </td>
-                        <td class="roster-table__body-cell pos">
-                            <input name="player_position" type="text" v-model="player.position">
+                            {{ player.name  }}
                         </td>
                         <td class="roster-table__body-cell points">
                             {{ player.points }}
@@ -47,12 +52,7 @@
                     </tr>
                 </tbody>
             </table>
-            <OutlinedButton
-                    small
-                    :url="`/roster/${title}`"
-                    @click="$emit('add')"
-                >Add Player
-            </OutlinedButton>
+            
         </template>
 
         <div class="p-4" v-else>

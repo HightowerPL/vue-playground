@@ -41,8 +41,8 @@ router.beforeEach((_to, _from, next) => {
     --bg-pattern-second-color: var(--color-green);
 
     .light-theme & {
-        --bg-pattern-main-color: var(--color-light-grey); 
-    --bg-pattern-second-color: var(--color-green);
+        --bg-pattern-main-color: var(--color-grey-light); 
+        --bg-pattern-second-color: var(--color-green);
     }
 
     position: absolute;

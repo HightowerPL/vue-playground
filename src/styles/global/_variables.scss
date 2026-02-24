@@ -8,12 +8,13 @@
     --color-black: #1F2937;
     --color-black-light: #283446;
     --color-black-lightest: #334158;
-    --color-black-transparent: rgba(0, 0, 0, 0.5);
+    --color-black-transparent: rgba(51, 65, 88, .3);
     --color-white: #fff;
+    --color-white-transparent: rgba(255, 255, 255, .3);
     --color-grey: #9CA3AF;
-    --color-light-grey: #F3F4F6;
-    --color-white-transparent: rgba(255, 255, 255, 0.5);
+    --color-grey-light: #F3F4F6;
     --color-off-white: #F9FAFB;
     --color-black-basic: #000;
+    
     --color-error: var(--color-rose, rgb(121, 46, 46));
 }

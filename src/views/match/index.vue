@@ -1,20 +1,19 @@
 <template>
-     <div class="grid items-start xl:grid-cols-12 max-h-screen">
+     <div class="grid items-start xl:grid-cols-12 max-h-screen p-10  gap-6">
 
-            <div class="xl:col-span-8 grid xl:grid-cols-2 gap-6 p-10 items-start">
+            <div class="xl:col-span-8 grid xl:grid-cols-2 gap-6  items-start">
 
-                <div class="xl:col-span-2">
-                    <h1>TIMER</h1>
-                </div>
+                <Card class="grid gap-6 xl:col-span-2">
+                    <div class="">
+                        <h1>Timer</h1>
+                    </div>
 
-                <div class="xl:col-span-2 grid gap-4 ">
                     <CourtView 
                         :points="plays" 
                         :highlightId="highlightedPointId"
-                        @new-point="addNewPoint" 
-                        @point-update="updatePoint" 
+                        @new-point="addNewPoint"
                     />
-                </div>
+                </Card>
 
                 <template v-if="Object.keys(teams).length > 0">
                     <RosterCard :team="teams.home" @add="addPlayer('home')" />
@@ -56,15 +55,6 @@
                     <p v-else class="mb-6">This is the play by play view where you can see every play of the match.</p>
                 </CardTemplate>
             </div>
-
-            <MatchSidebar 
-                :play="activePlay"
-                :is-open="isSidebarOpen" 
-                :teams="teams"
-                @save-play="saveAction"
-                @close="closeSidebar" 
-            />
-
         </div>
 </template>
 
@@ -77,7 +67,8 @@ import { Play } from '@/types/match.ts';
 import { Point } from '@/types/points.ts';
 
 import teamsJSON from '@/api/mock-data/teams.json';
-import MatchSidebar from './components/MatchSidebar.vue';
+import PlayEditorModal from './components/PlayEditorModal.vue';
+import  useModalStore from '@/composables/useModalStore';
 
 interface TeamsMap {
     [key: string]: {
@@ -93,10 +84,11 @@ interface TeamsMap {
     };
 }
 
+const { openModal } = useModalStore()
+
 const plays = ref<Array<Play>>([]);
 const teams = ref<TeamsMap>({});
 const activePlay = ref<Partial<Play>>({});
-const isSidebarOpen = ref(false);
 const highlightedPointId = ref<string | null>(null);
 
 // Memoized play lookup map for O(1) access instead of O(n) with find()
@@ -120,10 +112,6 @@ const getTeams = () => {
     }, 1000);
 };
 
-const closeSidebar = () => {
-    isSidebarOpen.value = false;
-};
-
 const addPlayer = (team: string) => {
     const newPlayer = {
         id: Date.now(),
@@ -145,7 +133,9 @@ const addNewPoint = (point: Point) => {
     };
     plays.value.push(play);
     activePlay.value = play;
-    isSidebarOpen.value = true;
+    openModal(PlayEditorModal, { teams: teams.value, play: activePlay.value, savePlay: () => {
+        saveAction()
+    }})
 };
 
 // Optimized with Map lookup - O(1) instead of O(n)
@@ -153,7 +143,6 @@ const openPlay = (id: string) => {
     const play = playsMap.value.get(id);
     if (play) {
         activePlay.value = play;
-        isSidebarOpen.value = true;
     }
 };
 
@@ -181,10 +170,11 @@ const unhighlightPoint = (id: string) => {
 };
 
 const saveAction = (play: Play) => {
-    const index = plays.value.findIndex((p: Play) => p.id === play.id);
-    if (index !== -1) {
-        plays.value[index] = play;
-    }
-    closeSidebar();
+    alert('save play')
+    // const index = plays.value.findIndex((p: Play) => p.id === play.id);
+    // if (index !== -1) {
+    //     plays.value[index] = play;
+    // }
+    // closeSidebar();
 };
 </script>

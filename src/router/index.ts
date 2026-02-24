@@ -1,12 +1,12 @@
 import {
     createRouter,
-    createWebHashHistory,
+    createWebHistory
 } from "vue-router"
 
 // Lazy-loaded route components for better performance
 // Each route is code-split into a separate chunk that's only loaded when needed
 export const router = createRouter({
-    history: createWebHashHistory(),
+    history: createWebHistory(),
     routes: [
         {
             path: '/',

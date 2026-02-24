@@ -4,7 +4,7 @@ import App from './App.vue'
 import DefaultLayout from './layout/DefaultLayout.vue'
 import { router } from './router'
 import { OhVueIcon, addIcons } from "oh-vue-icons";
-import { RiDoubleQuotesL, MdSkipnextRound, BiChatLeftQuoteFill, BiArrowRepeat, BiPeopleFill, IoBasketballSharp, FaPeopleArrows, IoPencil, IoPencilSharp, FaChevronDown, FaCat, FaFlag, RiZhihuFill, IoCartSharp, RiHome5Fill, CoTodoist, SiFormstack, FaWpforms, MdAddbox, FaTrash, IoCloseOutline, BiPauseFill, BiPlayFill, BiArrowRightCircleFill } from "oh-vue-icons/icons";
+import { MdModeeditoutlineRound, RiDoubleQuotesL, MdSkipnextRound, BiChatLeftQuoteFill, BiArrowRepeat, BiPeopleFill, IoBasketballSharp, FaPeopleArrows, IoPencil, IoPencilSharp, FaChevronDown, FaCat, FaFlag, RiZhihuFill, IoCartSharp, RiHome5Fill, CoTodoist, SiFormstack, FaWpforms, MdAddbox, FaTrash, IoCloseOutline, BiPauseFill, BiPlayFill, BiArrowRightCircleFill } from "oh-vue-icons/icons";
 // @ts-ignore
 import SlideUpDown from 'vue-slide-up-down'
 import FilledButton from './components/buttons/FilledButton.vue'
@@ -15,6 +15,7 @@ import Textfield from './components/fields/Textfield.vue';
 import CardTemplate from './components/cards/CardTemplate.vue'
 
 addIcons(
+    MdModeeditoutlineRound,
     RiDoubleQuotesL,
     MdSkipnextRound,
     BiChatLeftQuoteFill,
@@ -52,7 +53,7 @@ app.component("EditTeamModal", EditTeamModal);
 app.component("Checkbox", Checkbox)
 app.component("Card", CardTemplate)
 app.component("Textfield", Textfield);
-app.component("v-icon", OhVueIcon);
 app.component('SlideUpDown', SlideUpDown)
+app.component("v-icon", OhVueIcon);
 app.use(router)
 app.mount('#app')
