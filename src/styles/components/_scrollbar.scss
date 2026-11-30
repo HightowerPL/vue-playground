@@ -1,0 +1,47 @@
+// ── LAYER 3 — SCROLLBAR ─────────────────────────────────────────────────────
+//
+//  One scrollbar style for every scrolling element in the app (the main
+//  content area, DataTable, dropdowns, the theme editor…).
+//
+//  To restyle a single scroll area, override the tokens on that element:
+//      .my-panel { --scrollbar-thumb-color: var(--color-accent); }
+//  The rules below read them on each element, so the override stays local.
+
+:root {
+    --scrollbar-size:              8px;
+    --scrollbar-radius:            var(--radius-full);
+    --scrollbar-track-color:       transparent;
+    --scrollbar-thumb-color:       var(--color-border);
+    --scrollbar-thumb-hover-color: var(--color-accent);
+}
+
+// Chromium, Safari, Edge.
+// Note: Chrome 121+ ignores these pseudo-elements on any element that also has
+// the standard `scrollbar-color` / `scrollbar-width`, which is why those are
+// fenced off into the @supports block below.
+::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb-color);
+    border-radius: var(--scrollbar-radius);
+
+    &:hover {
+        background: var(--scrollbar-thumb-hover-color);
+    }
+}
+
+// Firefox — no hover state or radius control, but the colours and thin width match.
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
+    }
+}

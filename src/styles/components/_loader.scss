@@ -44,8 +44,26 @@
         --loader-size: var(--loader-size-small);
     }
 
+    // ── simple variant ──────────────────────────────────────────────────────
+    // One ring, one arc. Track and arc both come from `color`, so it sits
+    // on any background — including inside an outlined button.
+    &--simple {
+        color: var(--loader-spinner-color);
+        border-color: color-mix(in srgb, currentColor 25%, transparent);
+        border-top-color: currentColor;
+        animation-duration: calc(var(--loader-duration) * .75);
+
+        &:after { content: none }
+
+        &.current { color: inherit }
+    }
+
     &-wrapper {
         background-color: var(--loader-wrapper-bg);
+
+        &--plain {
+            background-color: transparent;
+        }
     }
 }
 

@@ -17,6 +17,20 @@
                     <code>small</code>
                 </span>
             </div>
+            <div class="loaders">
+                <span v-for="c in loaderColors" :key="`simple-${c}`" class="loaders__item">
+                    <Loader variant="simple" :color="c" />
+                    <code>simple · {{ c }}</code>
+                </span>
+                <span class="loaders__item">
+                    <Loader variant="simple" small color="green" />
+                    <code>simple · small</code>
+                </span>
+                <span class="loaders__item">
+                    <OutlinedButton is-loading>Save</OutlinedButton>
+                    <code>in a button</code>
+                </span>
+            </div>
         </ComponentPreview>
 
         <ComponentPreview
@@ -53,12 +67,6 @@
             </template>
         </ComponentPreview>
 
-        <p class="note">
-            <strong>Note:</strong> there are two identical modal stores in the project —
-            <code>composables/useModalStore.ts</code> (used by ModalController, and the one documented here) and
-            <code>store/modal.ts</code>. <code>ModalWrapper.vue</code> imports the second one incorrectly and does not
-            compile. One of the two should go.
-        </p>
     </div>
 </template>
 
@@ -101,6 +109,7 @@ function openStacked() {
 const loaderApi: PropSpec[] = [
     { name: 'color', type: "'red' | 'green' | 'blue' | 'black'", default: "'red'", description: 'Applied as a class; the matching rule sets --loader-spinner-color.' },
     { name: 'small', type: 'boolean', default: 'false', description: 'Switches to the 24px size.' },
+    { name: 'variant', type: "'ring' | 'simple'", default: "'ring'", description: "'simple' is a single ring with one arc and no backdrop; with color=\"current\" it follows the surrounding text colour (used inside buttons)." },
 ];
 
 const snackbarApi: PropSpec[] = [
@@ -118,7 +127,9 @@ const modalApi: PropSpec[] = [
 ];
 
 const loaderCode = `<Loader color="green" />
-<Loader small color="blue" />`;
+<Loader small color="blue" />
+<Loader variant="simple" color="green" />
+<Loader variant="simple" color="current" /> <!-- inherits text colour -->`;
 
 const snackbarCode = `import { useSnackbar } from '@/store/snackbar';
 
@@ -166,19 +177,5 @@ openModal(ConfirmModal, { title: 'Delete this item?' });`;
     color: var(--color-text-muted);
 
     code { color: var(--color-accent) }
-}
-
-.note {
-    margin: 0;
-    padding: var(--space-4);
-    border-left: 2px solid var(--color-danger);
-    background-color: var(--color-bg-raised);
-    border-radius: var(--radius-sm);
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    max-width: 80ch;
-
-    code { color: var(--color-accent) }
-    strong { color: var(--color-text) }
 }
 </style>

@@ -20,26 +20,6 @@ export const router = createRouter({
             component: () => import("../views/todolist/view.vue")
         },
         {
-            path: '/teams',
-            name: 'Teams',
-            component: () => import("../views/teams/index.vue")
-        },
-        {
-            path: '/players',
-            name: 'Players',
-            component: () => import("../views/players/index.vue")
-        },
-        {
-            path: '/players/:id',
-            name: 'PlayerView',
-            component: () => import("../views/players/edit.vue")
-        },
-        {
-            path: '/players/edit',
-            name: 'PlayerEdit',
-            component: () => import("../views/players/edit.vue")
-        },
-        {
             path: '/form',
             name: 'Form',
             component: () => import("../views/form/view.vue")
@@ -63,6 +43,11 @@ export const router = createRouter({
             path: '/quotes',
             name: 'Quotes',
             component: () => import("../views/quotes/index.vue")
+        },
+        {
+            path: '/data',
+            name: 'Data',
+            component: () => import("../views/data/index.vue")
         },
         {
             // One shell, one page per registry entry. `:slug?` keeps /components

@@ -55,6 +55,8 @@ export const tokenGroups: TokenGroup[] = [
             { name: '--rgb-blue', label: 'Blue', kind: 'channels' },
             { name: '--rgb-rose', label: 'Rose', kind: 'channels' },
             { name: '--rgb-orange', label: 'Orange', kind: 'channels' },
+            { name: '--rgb-amber', label: 'Amber', kind: 'channels' },
+            { name: '--rgb-amber-dark', label: 'Amber dark', kind: 'channels' },
             { name: '--rgb-black', label: 'Black', kind: 'channels' },
             { name: '--rgb-black-light', label: 'Black light', kind: 'channels' },
             { name: '--rgb-black-lightest', label: 'Black lightest', kind: 'channels' },
@@ -84,6 +86,8 @@ export const tokenGroups: TokenGroup[] = [
             { name: '--color-warning', label: 'Warning', kind: 'color' },
             { name: '--color-danger', label: 'Danger', kind: 'color' },
             { name: '--color-info', label: 'Info', kind: 'color' },
+            { name: '--color-rating', label: 'Rating', kind: 'color', hint: 'Filled stars' },
+            { name: '--color-rating-empty', label: 'Rating empty', kind: 'color', hint: 'Unfilled stars' },
         ],
     },
     {

@@ -21,6 +21,8 @@ export default {
         green:      channel('--rgb-green'),
         greenDark:  channel('--rgb-green-dark'),
         orange:     channel('--rgb-orange'),
+        amber:      channel('--rgb-amber'),
+        amberDark:  channel('--rgb-amber-dark'),
         black:      channel('--rgb-black'),
         lightBlack: channel('--rgb-black-light'),
         lighterBlack: channel('--rgb-black-lightest'),
@@ -43,6 +45,7 @@ export default {
         warning:     'var(--color-warning)',
         danger:      'var(--color-danger)',
         info:        'var(--color-info)',
+        rating:      'var(--color-rating)',
         line:        'var(--color-border)',
       },
       spacing: {

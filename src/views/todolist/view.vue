@@ -1,8 +1,8 @@
 <template>
-    <div class="flex flex-col justify-start py-8 xl:pt-10">
-        <h1 class="text-xl text-green font-bold mb-9">To Do List</h1>
-
+    <div class="flex flex-col justify-start py-8">
         <div class="w-full max-w-[600px] mx-auto">
+            <PageHeader class="mb-9" title="To Do List" :subtitle="tasksSummary" />
+
             <form @submit.prevent="addToDo" class="flex gap-2 relative border border-green">
                 <input class="form__input  p-3outline-none w-full" v-model="newToDo" name="add-to-do" placeholder="Enter to do..." >
                 <button
@@ -46,11 +46,18 @@
 </template>
 
 <script setup lang="ts">
-    import { ref } from 'vue'
+    import { ref, computed } from 'vue'
     import { useSnackbar } from '@/store/snackbar';
     import { OhVueIcon } from 'oh-vue-icons';
+    import PageHeader from '@/components/layout/PageHeader.vue';
 
     const todos = ref<string[]>([])
+
+    const tasksSummary = computed(() => {
+        const count = todos.value.length
+        if (count === 0) return 'No tasks yet — add your first one below'
+        return `${count} ${count === 1 ? 'task' : 'tasks'} on the list`
+    })
     const newToDo = ref('')
     const snackbar = useSnackbar()
 

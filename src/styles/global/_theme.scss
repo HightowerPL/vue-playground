@@ -55,6 +55,12 @@
     --color-info:    var(--color-blue);
     --color-error:   var(--color-danger);
 
+    // ── rating ──────────────────────────────────────────────────────────────
+    //  Stars and other score indicators. Kept apart from `--color-warning`:
+    //  a rating is not a warning, and it wants a brighter, warmer tone.
+    --color-rating:       var(--color-amber);
+    --color-rating-empty: var(--color-border);
+
     // ── borders ─────────────────────────────────────────────────────────────
     --color-border:        rgb(var(--rgb-white) / .2);
     --color-border-strong: var(--color-accent-soft);
@@ -96,6 +102,10 @@
 
     --color-border:        rgb(var(--rgb-pure-black) / .1);
     --color-border-strong: var(--color-accent-soft);
+
+    // A touch deeper so the stars hold up against white surfaces.
+    --color-rating:       var(--color-amber-dark);
+    --color-rating-empty: rgb(var(--rgb-pure-black) / .15);
 
     --shadow-sm: 0 2px  4px rgb(var(--rgb-pure-black) / .06);
     --shadow-md: 0 4px  8px rgb(var(--rgb-pure-black) / .1);

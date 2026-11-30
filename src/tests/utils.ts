@@ -117,32 +117,6 @@ export const mockData = {
   }),
 
   /**
-   * Generates a mock player object
-   */
-  createPlayer: (overrides = {}) => ({
-    id: 1,
-    number: '23',
-    name: 'John Doe',
-    position: 'Forward',
-    points: '15',
-    assists: '5',
-    rebounds: '7',
-    on_court: false,
-    ...overrides,
-  }),
-
-  /**
-   * Generates a mock team object
-   */
-  createTeam: (overrides = {}) => ({
-    id: 1,
-    name: 'Test Team',
-    logo: 'logo.png',
-    players: [],
-    ...overrides,
-  }),
-
-  /**
    * Generates mock options for select/multibox components
    */
   createOptions: (count = 5) => {

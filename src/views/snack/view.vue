@@ -1,6 +1,10 @@
 <template>
-    <div class="flex flex-col justify-start w-custom max-w-[750px] mx-auto py-8 xl:pt-10">
-        <h1 class="text-xl font-bold mb-9 text-green">Snackbar</h1>
+    <div class="flex flex-col justify-start w-custom max-w-[750px] mx-auto py-8">
+        <PageHeader
+            class="mb-9"
+            title="Snackbar"
+            subtitle="Type a message and trigger a snackbar for each status"
+        />
 
         <Card class="grid gap-4">
 
@@ -39,6 +43,7 @@
 
 <script setup lang="ts">
 import FilledButton from '@/components/buttons/FilledButton.vue';
+import PageHeader from '@/components/layout/PageHeader.vue';
 import { ref } from "vue";
 import { useSnackbar } from '@/store/snackbar.ts'
 

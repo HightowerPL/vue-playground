@@ -3,7 +3,7 @@
 :root {
     --sidebar-width:             250px;
     --sidebar-bg-color:          linear-gradient(to bottom, var(--color-bg-raised) 0%, var(--color-bg) 100%);
-    --sidebar-box-shadow:        var(--shadow-md);
+    --sidebar-box-shadow:        none;
     --sidebar-font-color:        var(--color-text);
     --sidebar-font-size:         var(--text-sm);
     --sidebar-font-size-desktop: var(--text-base);

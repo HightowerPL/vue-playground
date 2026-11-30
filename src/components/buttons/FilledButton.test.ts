@@ -76,10 +76,14 @@ describe('FilledButton', () => {
 
   describe('Loading State', () => {
     it('does not show loader by default', () => {
-      const wrapper = mount(FilledButton)
+      // The loader is toggled with v-show, so it is always rendered — check it is hidden.
+      // isVisible() only sees display:none once the element is in the document.
+      const wrapper = mount(FilledButton, { attachTo: document.body })
 
-      const loader = wrapper.findComponent({ name: 'Loader' })
-      expect(loader.exists()).toBe(false)
+      const loader = wrapper.find('.btn__loader')
+      expect(loader.exists()).toBe(true)
+      expect(loader.isVisible()).toBe(false)
+      wrapper.unmount()
     })
 
     it('shows loader when isLoading is true', () => {

@@ -44,7 +44,7 @@
                 title="Open the theme editor"
                 @click="globalStore.toggleThemeEditor()"
             >
-                <OhVueIcon class="sidebar__theme-icon" name="io-pencil" />
+                <OhVueIcon class="sidebar__theme-icon" name="bi-palette-fill" />
                 Theme
             </button>
         </div> 
@@ -76,13 +76,12 @@ const items = ref([
             { id: 248, name: 'Form', path: '/form', icon: 'si-formstack' },
             { id: 259, name: 'Products', path: '/products', icon: 'io-cart-sharp' },
             { id: 260, name: 'Quotes', path: '/quotes', icon: 'bi-chat-left-quote-fill' },
-            { id: 260, name: 'Components', path: '/components', icon: 'bi-chat-left-quote-fill' },
+            { id: 261, name: 'Components', path: '/components', icon: 'bi-puzzle-fill' },
+            { id: 262, name: 'Data', path: '/data', icon: 'bi-table' },
         ]
     },
 ]);
 
-            // { id: 15, name: 'Teams', path: '/teams', icon: 'fa-people-arrows' },
-            // { id: 16, name: 'Players', path: '/players', icon: 'bi-people-fill' },
 
 
 watch(sidebarIsDarkMode, () => {

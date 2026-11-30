@@ -16,7 +16,7 @@
     --fields-bg-color-dark:     rgb(var(--rgb-pure-black) / .25);
     --fields-placeholder-color: var(--color-text-muted);
     --fields-font-color:        var(--color-text);
-    --fields-font-weight:       var(--font-normal);
+    --fields-font-weight:       var(--font-thin);
     --fields-padding:           var(--space-3);
     --fields-font-size:         var(--text-sm);
 
@@ -128,7 +128,7 @@
     font-size: var(--text-xs);
     margin-top: var(--space-1);
     font-family: var(--font-body);
-    font-weight: var(--font-normal);
+    font-weight: var(--font-thin);
     text-align: left;
     position: absolute;
     top: 100%;

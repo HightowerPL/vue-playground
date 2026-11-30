@@ -4,7 +4,7 @@ import App from './App.vue'
 import DefaultLayout from './layout/DefaultLayout.vue'
 import { router } from './router'
 import { OhVueIcon, addIcons } from "oh-vue-icons";
-import { MdModeeditoutlineRound, RiDoubleQuotesL, MdSkipnextRound, BiChatLeftQuoteFill, BiArrowRepeat, BiPeopleFill, IoBasketballSharp, FaPeopleArrows, IoPencil, IoPencilSharp, FaChevronDown, FaCat, FaFlag, RiZhihuFill, IoCartSharp, RiHome5Fill, CoTodoist, SiFormstack, FaWpforms, MdAddbox, FaTrash, IoCloseOutline, BiPauseFill, BiPlayFill, BiArrowRightCircleFill } from "oh-vue-icons/icons";
+import { MdModeeditoutlineRound, RiDoubleQuotesL, MdSkipnextRound, BiChatLeftQuoteFill, BiArrowRepeat, BiPeopleFill, IoBasketballSharp, FaPeopleArrows, IoPencil, IoPencilSharp, FaChevronDown, FaCat, FaFlag, RiZhihuFill, IoCartSharp, RiHome5Fill, CoTodoist, SiFormstack, FaWpforms, MdAddbox, FaTrash, IoCloseOutline, BiPauseFill, BiPlayFill, BiArrowRightCircleFill, BiTable, BiPuzzleFill, BiPaletteFill, BiCheckLg, BiHeart, BiHeartFill, BiChevronLeft, BiChevronRight, BiXLg, BiArrowsAngleExpand, BiImages, BiFilm, BiBoxArrowUpRight } from "oh-vue-icons/icons";
 // @ts-ignore
 import SlideUpDown from 'vue-slide-up-down'
 import FilledButton from './components/buttons/FilledButton.vue'
@@ -39,7 +39,20 @@ addIcons(
     IoCloseOutline,
     BiPauseFill,
     BiPlayFill,
-    BiArrowRightCircleFill
+    BiArrowRightCircleFill,
+    BiTable,
+    BiPuzzleFill,
+    BiPaletteFill,
+    BiCheckLg,
+    BiHeart,
+    BiHeartFill,
+    BiChevronLeft,
+    BiChevronRight,
+    BiXLg,
+    BiArrowsAngleExpand,
+    BiImages,
+    BiFilm,
+    BiBoxArrowUpRight
 );
 
 // Saved token overrides are applied before mount so the first paint already

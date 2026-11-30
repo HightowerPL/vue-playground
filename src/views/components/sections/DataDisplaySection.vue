@@ -82,9 +82,9 @@
         </ComponentPreview>
 
         <p class="note">
-            <strong>Note:</strong> DataTable still treats a column named <code>actions</code> as an edit button and
-            pushes to a <code>PlayerEdit</code> route. That route no longer exists, so the column is left out of this
-            demo. It should emit an event instead of navigating before the component goes into a boilerplate.
+            <strong>Note:</strong> a column with <code>field: 'actions'</code> renders an edit button that emits
+            <code>edit(row)</code> — the parent decides what happens. Any cell can be replaced with a
+            <code>#cell-&lt;field&gt;</code> slot. See <code>/data</code> for a live example.
         </p>
     </div>
 </template>
@@ -137,11 +137,16 @@ const accordionApi: PropSpec[] = [
 ];
 
 const tableApi: PropSpec[] = [
-    { name: 'columns', type: '{ name, field, sortable? }[]', required: true, description: '`name` is the heading, `field` the key read off each row.' },
+    { name: 'columns', type: '{ name, field, sortable?, align?, width? }[]', required: true, description: '`name` is the heading, `field` the key read off each row. `sortable` makes the header clickable.' },
     { name: 'data', type: 'Record<string, any>[]', required: true },
+    { name: 'loading', type: 'boolean', default: 'false', description: 'Renders skeleton rows under the real headers (replace with a `#loading` slot).' },
+    { name: 'skeletonRows', type: 'number', default: '8', description: 'How many placeholder rows to show while loading.' },
+    { name: 'rowKeyField', type: 'string', default: "'id'" },
+    { name: 'clickableRows', type: 'boolean', default: 'false', description: 'Emits `row-click(row)` when a row is clicked.' },
+    { name: '#cell-<field>', type: 'slot', description: 'Custom cell content, receives `{ row, value }`. Also `#empty` and `#footer`.' },
     { name: 'virtualScroll', type: 'boolean', default: 'true' },
     { name: 'virtualScrollThreshold', type: 'number', default: '50', description: 'Row count above which virtualisation kicks in.' },
-    { name: 'rowHeight', type: 'number', default: '60', description: 'Estimated row height in px — drives the scroll maths.' },
+    { name: 'rowHeight', type: 'number', default: '52', description: 'Estimated row height in px — drives the scroll maths.' },
     { name: 'containerHeight', type: 'string', default: "'500px'" },
 ];
 

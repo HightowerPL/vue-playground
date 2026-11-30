@@ -62,8 +62,14 @@ describe('Multibox', () => {
     })
 
     it('dropdown is closed by default', () => {
-      const content = wrapper.find('.dropdown-content')
-      expect(content.isVisible()).toBe(false)
+      // isVisible() only sees `v-show`'s display:none once the element is in the document
+      const attached = mount(Multibox, {
+        props: { options: mockOptions, modelValue: [] },
+        attachTo: document.body,
+      })
+
+      expect(attached.find('.dropdown-content').isVisible()).toBe(false)
+      attached.unmount()
     })
 
     it('renders all options when dropdown is open', async () => {

@@ -1,15 +1,17 @@
 <template>
-    <div class="max-w-[640px] w-11/12 mx-auto py-8 xl:pt-10">
+    <div class="max-w-[640px] w-11/12 mx-auto py-8">
+
+        <PageHeader
+            class="mb-9"
+            title="Form validation"
+            subtitle="vee-validate + yup schema, with the project's custom fields"
+        />
 
         <form
             class="form card mb-10"
             ref="form"
             @submit.prevent="handleForm"
         >
-
-        <h1 class="text-xl text-green font-bold mb-9">
-            Form validation
-        </h1>
             <div class="hidden">
                 {{ errors }} <br>
                 {{ errors['fname'] }} <br>
@@ -133,6 +135,7 @@ import { ref } from 'vue';
 import { useForm, useField } from "vee-validate";
 import * as yup from "yup";
 import FilledButton from '@/components/buttons/FilledButton.vue';
+import PageHeader from '@/components/layout/PageHeader.vue';
 import { useSnackbar } from '@/store/snackbar.ts'
 import DropZone from '@/components/fields/DropZone.vue'
 import Checkbox from '@/components/fields/Checkbox.vue';

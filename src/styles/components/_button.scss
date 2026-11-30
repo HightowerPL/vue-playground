@@ -6,7 +6,7 @@
     --btn-bg-color:       var(--color-accent);
     --btn-font-color:     var(--color-white);
     --btn-hover-overlay:  rgb(var(--rgb-pure-black) / .3);
-    --btn-padding:        var(--space-2) var(--space-4) 7px;
+    --btn-padding:        var(--space-1) var(--space-4) 5px;
     --btn-border-radius:  var(--radius);
     --btn-border-size:    2px;
     --btn-font-size:      var(--text-md);
@@ -16,6 +16,10 @@
     // is off, so anything else is silently ignored. Declaring it here keeps
     // the rule honest and gives a knob if the display face ever gains weights.
     --btn-font-weight:    var(--font-normal);
+}
+
+button:active {
+    transform: scale(.96);
 }
 
 .btn {
@@ -34,11 +38,12 @@
     transition:
         background-color var(--duration),
         color var(--duration),
-        border-color var(--duration);
+        border-color var(--duration),
+        transform var(--duration);
 
     &--small {
         --btn-font-size: var(--text-sm);
-        --btn-padding: 6px var(--space-3) 7px;
+        --btn-padding: 4px var(--space-3) 5px;
         --btn-border-size: 1px;
     }
 
@@ -104,13 +109,16 @@
         opacity: 1;
     }
 
+    // Sized off the label's font-size, so it scales with .btn--small too.
     &__loader {
+        --loader-size-small: 1.15em;
+        --loader-ring-width: 2px;
+
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(.65);
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         z-index: var(--z-30);
-        width: var(--space-10);
-        height: var(--space-10);
     }
 }

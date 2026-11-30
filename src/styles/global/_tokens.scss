@@ -22,6 +22,8 @@
     --rgb-green:          20 184 166;
     --rgb-green-dark:     13 148 136;
     --rgb-orange:        183  87  33;
+    --rgb-amber:         251 191  36;
+    --rgb-amber-dark:    245 158  11;
 
     --rgb-black:          31  41  55;
     --rgb-black-light:    40  52  70;
@@ -41,6 +43,8 @@
     --color-green-light:          rgb(var(--rgb-green) / .5);
     --color-green-lightest:       rgb(var(--rgb-green) / .1);
     --color-orange:               rgb(var(--rgb-orange));
+    --color-amber:                rgb(var(--rgb-amber));
+    --color-amber-dark:           rgb(var(--rgb-amber-dark));
 
     --color-black:                rgb(var(--rgb-black));
     --color-black-light:          rgb(var(--rgb-black-light));

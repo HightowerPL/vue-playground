@@ -14,7 +14,8 @@
         <LoaderVue
           small
           v-show="isLoading"
-          :color="color"
+          variant="simple"
+          color="current"
           class="btn__loader"
           />
   </button>
