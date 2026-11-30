@@ -210,13 +210,13 @@
   .multi-select-dropdown {
     position: relative;
     width: 100%;
-    font-size: var(--multibox-font-size, 1rem);
+    font-size: var(--multibox-font-size);
     text-align: left;
   }
   
   .dropdown-header {
     border: var(--multibox-border);
-    padding: 8px;
+    padding: var(--space-2);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -228,7 +228,7 @@
 
   .selected-items {
     flex: 1;
-    margin-right: 8px;
+    margin-right: var(--space-2);
   }
   
   .placeholder {
@@ -238,40 +238,40 @@
   .selected-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--space-1);
   }
   
   .tag {
     background-color: var(--multibox-tile-bg-color);
-    padding: 2px 6px;
+    padding: var(--space-0-5) 6px;
     display: inline-flex;
     align-items: center;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
     color: var(--multibox-tile-font-color);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
   }
   
   .remove-tag {
     border: none;
     background: none;
     color: var(--multibox-tile-font-color);
-    margin-left: 4px;
+    margin-left: var(--space-1);
     cursor: pointer;
-    padding: 0 2px;
-    font-size: 16px;
+    padding: 0 var(--space-0-5);
+    font-size: var(--text-base);
     line-height: 1;
   }
   
   .remove-tag:hover {
-    color: var(--color-rose);
+    color: var(--multibox-tile-remove-hover-color);
   }
 
   .arrow {
-    width: 20px;
-    height: 20px;
-    fill: var(--color-green);
-    transition: transform 0.3s;
+    width: var(--space-6);
+    height: var(--space-6);
+    fill: var(--color-accent);
+    transition: transform var(--duration);
   }
 
   .arrow.open {
@@ -286,38 +286,38 @@
     background-color: var(--multibox-dropdown-bg-color);
     border: var(--multibox-dropdown-border);
     border-top: none;
-    z-index: 1000;
+    z-index: var(--z-dropdown);
   }
   
   .search-box {
-    padding: 8px;
+    padding: var(--space-2);
   }
   
   .search-box input {
     width: 100%;
-    padding: 6px 8px;
+    padding: 6px var(--space-2);
     background: var(--multibox-search-bg-color);
-
-    border-radius: 4px;
+    color: var(--multibox-font-color);
+    border-radius: var(--radius-sm);
     outline: none;
   }
   
   .search-box input:focus {
-    border-color: #409eff;
+    border-color: var(--multibox-search-focus-border-color);
   }
   
   .options-list {
     max-height: 200px;
-    padding: 0px 12px 12px;
+    padding: 0 var(--space-3) var(--space-3);
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-1);
 
   }
   
   .option-item {
-    padding: 8px 12px;
+    padding: var(--space-2) var(--space-3);
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -328,17 +328,17 @@
   }
   
   .option-item input[type="checkbox"] {
-    margin-right: 8px;
+    margin-right: var(--space-2);
   }
   
   .no-results {
-    padding: 12px;
+    padding: var(--space-3);
     text-align: center;
-    color: #fff;
+    color: var(--multibox-dropdown-font-color);
   }
   
   .dropdown-footer {
-    padding: 8px;
+    padding: var(--space-2);
     border-top: 1px solid var(--multibox-footer-border-top-color);
     display: flex;
     justify-content: space-between;
@@ -346,11 +346,11 @@
   
   .select-all,
   .clear-all {
-    padding: 4px 12px;
+    padding: var(--space-1) var(--space-3);
     background-color: var(--multibox-footer-btn-color);
     color: var(--multibox-footer-btn-font-color);
     cursor: pointer;
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
   
   .select-all:hover,

@@ -1,23 +1,30 @@
+// ── LAYER 3 — TABLE ─────────────────────────────────────────────────────────
+
+:root {
+    --table-bg-color:        var(--color-bg-faint);
+    --table-box-shadow:      var(--shadow-sm);
+    --table-cell-padding:    var(--space-3);
+    --table-border-color:    var(--color-border);
+    --table-head-bg-color:   rgb(var(--rgb-pure-black) / .05);
+    --table-head-font-weight: 600;
+}
+
 .table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 1rem;
-    background-color: rgba(255, 255, 255,.125);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: var(--space-4);
+    background-color: var(--table-bg-color);
+    box-shadow: var(--table-box-shadow);
 
-    &__head {
-        th {
-            padding: 0.75rem;
-            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
-            font-weight: 600;
-            background-color: rgba(0, 0, 0, 0.05);
-        }
+    &__head th {
+        padding: var(--table-cell-padding);
+        border-bottom: 2px solid var(--table-border-color);
+        font-weight: var(--table-head-font-weight);
+        background-color: var(--table-head-bg-color);
     }
 
-    &__body {
-        td {
-            padding: 0.75rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-        }
+    &__body td {
+        padding: var(--table-cell-padding);
+        border-bottom: 1px solid var(--table-border-color);
     }
 }

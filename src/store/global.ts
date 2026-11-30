@@ -24,7 +24,11 @@ export const useGlobalStore = defineStore('global', {
     },
     toggleDarkMode() {
       this.isDarkMode = !this.isDarkMode;
-      this.isDarkMode ? document.body.classList.remove('light-theme') : document.body.classList.add('light-theme');
+      // The class has to sit on <html> (`:root`), not <body>: component tokens
+      // are declared on `:root` and resolve their `var(--color-…)` references
+      // against that same element. A theme class further down the tree would
+      // never reach them. See the note at the top of `styles/global/_theme.scss`.
+      document.documentElement.classList.toggle('light', !this.isDarkMode);
     },
     setDarkMode(value: boolean) {
       this.isDarkMode = value;

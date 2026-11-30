@@ -3,7 +3,7 @@
         :class="[ isSidebarOpen ? 'opened' : '' ]"
     >
         <div class="sidebar__header">
-            <h1 class="text-xxl font-bold">PORTAL</h1>
+            <h1 class="text-2xl font-bold">PORTAL</h1>
         </div>
         <div class="sidebar__body">
 
@@ -37,6 +37,16 @@
                 name="dark_mode"
                 v-model="sidebarIsDarkMode"
             />
+
+            <button
+                type="button"
+                class="sidebar__theme-btn"
+                title="Open the theme editor"
+                @click="globalStore.toggleThemeEditor()"
+            >
+                <OhVueIcon class="sidebar__theme-icon" name="io-pencil" />
+                Theme
+            </button>
         </div> 
     </nav>
 </template>
@@ -48,7 +58,8 @@ import { useGlobalStore } from '@/store/global.ts';
 import { storeToRefs } from 'pinia';
 import Toggle from '@/components/fields/Toggle.vue';
 
-const { isSidebarOpen, isDarkMode } = storeToRefs(useGlobalStore());
+const globalStore = useGlobalStore();
+const { isSidebarOpen, isDarkMode } = storeToRefs(globalStore);
 
 const sidebarIsDarkMode = ref(isDarkMode.value);
 
@@ -65,7 +76,7 @@ const items = ref([
             { id: 248, name: 'Form', path: '/form', icon: 'si-formstack' },
             { id: 259, name: 'Products', path: '/products', icon: 'io-cart-sharp' },
             { id: 260, name: 'Quotes', path: '/quotes', icon: 'bi-chat-left-quote-fill' },
-            { id: 142, name: 'Match', path: '/match', icon: 'io-basketball-sharp' },
+            { id: 260, name: 'Components', path: '/components', icon: 'bi-chat-left-quote-fill' },
         ]
     },
 ]);
@@ -75,7 +86,7 @@ const items = ref([
 
 
 watch(sidebarIsDarkMode, () => {
-    useGlobalStore().toggleDarkMode()
+    globalStore.toggleDarkMode()
 })
 
 </script>

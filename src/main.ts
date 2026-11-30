@@ -9,10 +9,10 @@ import { MdModeeditoutlineRound, RiDoubleQuotesL, MdSkipnextRound, BiChatLeftQuo
 import SlideUpDown from 'vue-slide-up-down'
 import FilledButton from './components/buttons/FilledButton.vue'
 import OutlinedButton from './components/buttons/OutlinedButton.vue'
-import EditTeamModal from './components/modals/EditTeamModal.vue'
 import Checkbox from './components/fields/Checkbox.vue';
 import Textfield from './components/fields/Textfield.vue';
 import CardTemplate from './components/cards/CardTemplate.vue'
+import { initThemeOverrides } from './composables/useThemeEditor'
 
 addIcons(
     MdModeeditoutlineRound,
@@ -42,6 +42,10 @@ addIcons(
     BiArrowRightCircleFill
 );
 
+// Saved token overrides are applied before mount so the first paint already
+// carries the custom theme instead of flashing the authored one.
+initThemeOverrides()
+
 const app = createApp(App)
 const pinia = createPinia()
 
@@ -49,7 +53,6 @@ app.use(pinia)
 app.component('default-layout', DefaultLayout);
 app.component("OutlinedButton", OutlinedButton);
 app.component("FilledButton", FilledButton);
-app.component("EditTeamModal", EditTeamModal);
 app.component("Checkbox", Checkbox)
 app.component("Card", CardTemplate)
 app.component("Textfield", Textfield);

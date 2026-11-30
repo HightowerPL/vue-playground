@@ -1,0 +1,106 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  LAYER 2 — SEMANTIC TOKENS
+//
+//  Describes the *role* a value plays ("the raised surface", "the accent")
+//  rather than the value itself. This is the only layer that is allowed to
+//  differ between themes, so it is also the only place a theme is defined.
+//
+//  Components (layer 3) must consume these, never the layer 1 palette —
+//  that is what lets one token swap repaint the whole UI.
+//
+//  ── IMPORTANT ───────────────────────────────────────────────────────────────
+//  The `.light` class is toggled on <html> by `store/global.ts`, and it has to
+//  stay there. A custom property's `var()` references are substituted on the
+//  element that declares it: `--card-bg-color: var(--color-bg-raised)` sits in
+//  a `:root` block, so it resolves against <html> and then inherits as an
+//  already-computed colour. A theme class on <body> would be read too late and
+//  every `:root`-level component token would silently keep its dark value.
+//
+//  The same rule applies to any new token: declare it on `:root` and override
+//  the *semantic* token here, or declare it on the component's own element.
+// ─────────────────────────────────────────────────────────────────────────────
+
+:root {
+    color-scheme: dark;
+
+    // ── surfaces ────────────────────────────────────────────────────────────
+    --color-bg:         var(--color-black);
+    --color-bg-raised:  var(--color-black-light);
+    --color-bg-sunken:  var(--color-black-lightest);
+    --color-bg-faint:   var(--color-white-faint);
+    --color-overlay:    var(--color-pure-black-light);
+
+    // ── text ────────────────────────────────────────────────────────────────
+    --color-text:         var(--color-white);
+    --color-text-muted:   rgb(var(--rgb-white) / .7);
+    --color-text-inverse: var(--color-black);
+
+    // ── accent ──────────────────────────────────────────────────────────────
+    --color-accent:          var(--color-green);
+    --color-accent-hover:    var(--color-green-dark);
+    --color-accent-soft:     var(--color-green-light);
+    --color-accent-subtle:   var(--color-green-lightest);
+    // Not overridden in `.light`: the accent itself is the same colour in both
+    // themes, so what reads well on top of it does not change either.
+    --color-accent-contrast: var(--color-black);
+
+    // ── feedback ────────────────────────────────────────────────────────────
+    //  Success points at the accent by default: in a project whose accent is
+    //  already green that is the right answer, and where it is not, this is the
+    //  single line to repoint. None of these are overridden in `.light` —
+    //  they resolve to palette colours that do not change with the theme.
+    --color-success: var(--color-accent);
+    --color-warning: var(--color-orange);
+    --color-danger:  var(--color-rose);
+    --color-info:    var(--color-blue);
+    --color-error:   var(--color-danger);
+
+    // ── borders ─────────────────────────────────────────────────────────────
+    --color-border:        rgb(var(--rgb-white) / .2);
+    --color-border-strong: var(--color-accent-soft);
+
+    // ── links ───────────────────────────────────────────────────────────────
+    --link-color:       var(--color-accent);
+    --link-hover-color: var(--color-accent-hover);
+
+    // ── elevation ───────────────────────────────────────────────────────────
+    --shadow-sm: 0 2px  4px rgb(var(--rgb-pure-black) / .1);
+    --shadow-md: 0 4px  8px rgb(var(--rgb-pure-black) / .25);
+    --shadow-lg: 0 4px 30px rgb(var(--rgb-pure-black) / .5);
+    --shadow-card:
+        0 4px 30px rgb(var(--rgb-pure-black) / .5),
+        0 4px 20px rgb(var(--rgb-pure-black) / .5),
+        0 4px 10px rgb(var(--rgb-pure-black) / .5);
+
+    // ── base typography ─────────────────────────────────────────────────────
+    --base-font-family: var(--font-body);
+    --base-font-weight: var(--font-light);
+    --base-line-height: var(--leading-base);
+    --heading-font-family: var(--font-display);
+    --heading-font-weight: var(--font-normal);
+
+}
+
+.light {
+    color-scheme: light;
+
+    --color-bg:         var(--color-grey-light);
+    --color-bg-raised:  var(--color-white);
+    --color-bg-sunken:  var(--color-grey-light);
+    --color-bg-faint:   rgb(var(--rgb-pure-black) / .04);
+
+    --color-text:         var(--color-black);
+    --color-text-muted:   var(--color-grey);
+    --color-text-inverse: var(--color-white);
+
+
+    --color-border:        rgb(var(--rgb-pure-black) / .1);
+    --color-border-strong: var(--color-accent-soft);
+
+    --shadow-sm: 0 2px  4px rgb(var(--rgb-pure-black) / .06);
+    --shadow-md: 0 4px  8px rgb(var(--rgb-pure-black) / .1);
+    --shadow-lg: 0 4px 30px rgb(var(--rgb-pure-black) / .15);
+    --shadow-card:
+        0 1px  3px rgb(var(--rgb-pure-black) / .1),
+        0 8px 24px rgb(var(--rgb-pure-black) / .08);
+}

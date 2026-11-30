@@ -26,7 +26,7 @@
             </div>
             <Transition name="fade-up" >
                 <div class="field__error w-full absolute left-1/2 -translate-x-1/2 bottom-1"  v-if="error">
-                    <div aria-hidden="true" class=" text-xs" :style="{ opacity: 1, color: error ? 'rgb(181 30 30)' : undefined }">
+                    <div aria-hidden="true" class=" text-xs" :style="{ opacity: 1, color: error ? 'var(--color-danger)' : undefined }">
                         {{ error ? error : '' }}
                     </div>
                 </div>
@@ -100,14 +100,14 @@ onUnmounted(() => {
 .drop-zone {
     color: var(--color-white);
 
-    .light-theme & {
-        color: var(--color-main)
+    .light & {
+        color: var(--color-text)
     }
 
     &__icon {
         fill: var(--color-white);
 
-        .light-theme & { fill: inherit; }
+        .light & { fill: inherit; }
     }
 }
 </style>

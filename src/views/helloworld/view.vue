@@ -4,7 +4,7 @@
       <div class="container">
         <div class="grid grid-cols-12 gap-10 items-center">
           <div class="col-span-6 text-left">
-            <h1 class="mb-7 text-xxl ">
+            <h1 class="mb-7 text-2xl ">
               Hello World
             </h1>
             <div class="text-m max-w-[560px]">

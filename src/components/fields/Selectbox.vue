@@ -64,7 +64,7 @@ defineProps({
 <style scoped lang="scss">
 .select-box {
     width: 100%;
-    font-size: var(--fields-font-size, 1rem);
+    font-size: var(--fields-font-size);
     text-align: left;
 
     &__overlay {
@@ -73,10 +73,10 @@ defineProps({
         left: 0;
         right: 0;
         bottom: 0;
-        z-index: 20;
+        z-index: var(--z-20);
         pointer-events: none;
-        background-color: rgba(0, 0, 0, 0.5);
-        transition: opacity 0.3s ease-in-out;
+        background-color: var(--color-overlay);
+        transition: opacity var(--duration) ease-in-out;
         opacity: 0;
 
         &.show {
@@ -86,14 +86,14 @@ defineProps({
     }
 
     &__dropdown {
-        width: 20px;
-        height: 20px;
+        width: var(--space-6);
+        height: var(--space-6);
         position: absolute;
-        right: 12px;
+        right: var(--space-3);
         top: 50%;
         transform: translateY(-50%) rotate(0deg);
-        fill: var(--select-box-dropdown-color, #000);
-        transition: transform 0.3s ease-in-out;
+        fill: var(--select-box-dropdown-color);
+        transition: transform var(--duration) ease-in-out;
 
         .open & {
             transform: translateY(-50%) rotate(180deg);
@@ -102,16 +102,16 @@ defineProps({
 
     &__inner-wrapper {
         position: relative;
-        z-index: 20;
+        z-index: var(--z-20);
     }
 
     &__select {
         width: 100%;
-        font-weight: 300;
-        padding: 8px 12px;
-        background-color: var(--select-box-select-bg, #fff);
-        color: var(--select-box-select-color, #000);
-        border: var(--select-box-select-border, 1px solid #ccc);
+        font-weight: var(--font-light);
+        padding: var(--space-2) var(--space-3);
+        background-color: var(--select-box-select-bg);
+        color: var(--select-box-select-color);
+        border: var(--select-box-select-border);
         cursor: pointer;
         text-align: left;
         position: relative;
@@ -122,9 +122,9 @@ defineProps({
         top: 100%;
         left: 0;
         right: 0;
-        background-color: white;
-        box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);
-        z-index: 30;
+        background-color: var(--select-box-option-bg);
+        box-shadow: var(--shadow-sm);
+        z-index: var(--z-dropdown);
         display: grid;
     }
 
@@ -132,21 +132,21 @@ defineProps({
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 8px 12px;
+        padding: var(--space-2) var(--space-3);
         cursor: pointer;
-        background-color: var(--select-box-option-bg, #fff);
-        color: var(--select-box-option-font-color, #000);
+        background-color: var(--select-box-option-bg);
+        color: var(--select-box-option-font-color);
         text-align: left;
 
         span {
             text-transform: none;
-            font-weight: 300;
-            font-family:"Open Sans", serif;
+            font-weight: var(--font-light);
+            font-family: var(--font-body);
         }
         
 
         &:hover {
-            background-color: #f5f5f5;
+            background-color: var(--select-box-option-hover-bg);
         }
     }
 }

@@ -39,7 +39,7 @@ defineProps<{
 
 <style lang="scss">
 .product-card {
-    background-color: var(--color-black-transparent);
+    background-color: var(--color-black-light);
     color: var(--color-white);
     transition: background-color .3s ease;
 
@@ -47,9 +47,9 @@ defineProps<{
         background-color: var(--color-green-lightest);
     }
 
-    .light-theme & {
-        background-color: var(--color-white-transparent);
-        color: var(--color-main);
+    .light & {
+        background-color: var(--color-white);
+        color: var(--color-text);
 
         &:hover {
             background-color: var(--color-green-lightest);

@@ -1,0 +1,140 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  LAYER 1 — PRIMITIVES
+//
+//  Raw design values with no semantics and no knowledge of any component.
+//  This file is the single source of truth for the palette and the scales.
+//
+//  Colours are stored as space-separated RGB channels (`--rgb-*`) so the same
+//  value can be reused with an arbitrary alpha by both plain CSS and Tailwind
+//  (see `tailwind.config.js`, which injects `<alpha-value>` into these).
+//  The `--color-*` tokens below are derived from the channels — never give a
+//  `--color-*` token a literal hex value, or Tailwind utilities will drift out
+//  of sync with the stylesheets.
+//
+//  Anything theme-dependent belongs in `_theme.scss` (layer 2), and anything
+//  component-specific belongs in `styles/components/*` (layer 3).
+// ─────────────────────────────────────────────────────────────────────────────
+
+:root {
+    // ── palette channels — the only place raw colour values are written ──────
+    --rgb-blue:           99 102 241;
+    --rgb-rose:          236  72 153;
+    --rgb-green:          20 184 166;
+    --rgb-green-dark:     13 148 136;
+    --rgb-orange:        183  87  33;
+
+    --rgb-black:          31  41  55;
+    --rgb-black-light:    40  52  70;
+    --rgb-black-lightest: 51  65  88;
+    --rgb-pure-black:      0   0   0;
+
+    --rgb-white:         255 255 255;
+    --rgb-off-white:     249 250 251;
+    --rgb-grey:          156 163 175;
+    --rgb-grey-light:    243 244 246;
+
+    // ── palette ─────────────────────────────────────────────────────────────
+    --color-blue:                 rgb(var(--rgb-blue));
+    --color-rose:                 rgb(var(--rgb-rose));
+    --color-green:                rgb(var(--rgb-green));
+    --color-green-dark:           rgb(var(--rgb-green-dark));
+    --color-green-light:          rgb(var(--rgb-green) / .5);
+    --color-green-lightest:       rgb(var(--rgb-green) / .1);
+    --color-orange:               rgb(var(--rgb-orange));
+
+    --color-black:                rgb(var(--rgb-black));
+    --color-black-light:          rgb(var(--rgb-black-light));
+    --color-black-lightest:       rgb(var(--rgb-black-lightest));
+    --color-black-transparent:    rgb(var(--rgb-black-lightest) / .3);
+    --color-pure-black:           rgb(var(--rgb-pure-black));
+    --color-pure-black-light:     rgb(var(--rgb-pure-black) / .5);
+
+    --color-white:                rgb(var(--rgb-white));
+    --color-white-transparent:    rgb(var(--rgb-white) / .3);
+    --color-white-faint:          rgb(var(--rgb-white) / .125);
+    --color-off-white:            rgb(var(--rgb-off-white));
+    --color-grey:                 rgb(var(--rgb-grey));
+    --color-grey-light:           rgb(var(--rgb-grey-light));
+
+    // ── typography ──────────────────────────────────────────────────────────
+    //  `--font-body` is the text face, `--font-display` the headline face.
+    //  (The former `--font-primary` / `--font-secondary` pair was ambiguous:
+    //  it mapped the opposite way round in CSS and in tailwind.config.js.)
+    --font-body:    "Open Sans", serif;
+    --font-display: "Bebas Neue", serif;
+
+    --font-light:  300;
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-bold:   700;
+
+    --text-xs:   12px;
+    --text-sm:   14px;
+    --text-base: 16px;
+    --text-md:   18px;
+    --text-m:    20px;
+    --text-lg:   24px;
+    --text-xl:   32px;
+    --text-2xl:  48px;
+    --text-3xl:  56px;
+    --text-4xl:  72px;
+
+    --leading-tight: 1.25em;
+    --leading-base:  1.5;
+
+    // ── spacing scale — mirrored by Tailwind's `spacing` keys ───────────────
+    --space-0:    0px;
+    --space-0-5:  2px;
+    --space-1:    4px;
+    --space-2:    8px;
+    --space-3:   12px;
+    --space-4:   16px;
+    --space-5:   18px;
+    --space-6:   20px;
+    --space-7:   24px;
+    --space-8:   32px;
+    --space-9:   36px;
+    --space-10:  48px;
+    --space-11:  60px;
+    --space-12:  72px;
+    --space-13:  96px;
+
+    // Named gaps, kept as aliases onto the scale above.
+    --gap-sm: var(--space-4);
+    --gap:    var(--space-7);
+    --gap-lg: var(--space-8);
+
+    // ── radii ───────────────────────────────────────────────────────────────
+    --radius-sm:  2px;
+    --radius:     8px;
+    --radius-lg: 16px;
+    --radius-xxl: 48px;
+    --radius-full: 9999px;
+
+    // ── layout widths ───────────────────────────────────────────────────────
+    --container-width:         92%;
+    --container-sm-max-width:  1024px;
+    --container-max-width:     1280px;
+    --container-lg-max-width:  1560px;
+
+    // ── motion ──────────────────────────────────────────────────────────────
+    --duration-fast: .2s;
+    --duration:      .3s;
+    --duration-slow: .4s;
+    --ease-out-quint: cubic-bezier(.23, 1, .32, 1);
+
+    // ── elevation (z-index) ─────────────────────────────────────────────────
+    //  One ordered scale for the whole app: everything that stacks picks a
+    //  step from here, so conflicts stay visible in a single place.
+    --z-base:        1;
+    --z-10:         10;
+    --z-20:         20;
+    --z-30:         30;
+    --z-dropdown:   50;
+    --z-sidebar:   100;
+    --z-snackbar:  150;
+    --z-burger:    200;
+    --z-overlay:   400;
+    --z-modal:     410;
+    --z-above-all: 9999;
+}

@@ -1,5 +1,7 @@
+// ── UTILITIES ───────────────────────────────────────────────────────────────
+
 .field-bg {
-    transition: background-color 0.3s ease-in-out;
+    transition: background-color var(--duration) ease-in-out;
     background-color: var(--fields-bg-color);
 
     &.hover:hover {

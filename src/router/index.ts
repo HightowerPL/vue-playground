@@ -40,11 +40,6 @@ export const router = createRouter({
             component: () => import("../views/players/edit.vue")
         },
         {
-            path: '/match',
-            name: 'Match',
-            component: () => import("../views/match/index.vue")
-        },
-        {
             path: '/form',
             name: 'Form',
             component: () => import("../views/form/view.vue")
@@ -68,6 +63,13 @@ export const router = createRouter({
             path: '/quotes',
             name: 'Quotes',
             component: () => import("../views/quotes/index.vue")
+        },
+        {
+            // One shell, one page per registry entry. `:slug?` keeps /components
+            // itself working — the view falls back to the first section.
+            path: '/components/:slug?',
+            name: 'Components',
+            component: () => import("../views/components/index.vue")
         }
     ]
 })

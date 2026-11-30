@@ -1,50 +1,52 @@
+// ── LAYER 3 — CHECKBOX ──────────────────────────────────────────────────────
+
 .checkbox {
+    --checkbox-size:        var(--space-6);
+    --checkbox-box-color:   var(--fields-bg-color);
     --checkbox-active-color: var(--fields-bg-color);
+    --checkbox-label-color: var(--color-text);
+    --checkbox-radius:      var(--radius-sm);
+    // Forces the tick SVG to white regardless of its own fill.
     --checkbox-icon-filter: invert(100%) sepia(0%) saturate(3754%) hue-rotate(147deg) brightness(127%) contrast(100%);
-    --checkbox-label-color: #fff;
 
-    .light-theme & {
-        --checkbox-label-color: var(--color-main)
-    }
-
-    &--green {   
-        --checkbox-active-color: var(--color-green);
-        --fields-bg-color: var(--color-green);
+    &--green {
+        --checkbox-active-color: var(--color-accent);
+        --fields-bg-color: var(--color-accent);
     }
 
     display: block;
     cursor: pointer;
     position: relative;
-    font-family: var(--font-primary);
-    font-weight: 300;
+    font-family: var(--font-body);
+    font-weight: var(--font-light);
 
     &__label {
-        font-size: 14px;
+        font-size: var(--text-sm);
         color: var(--checkbox-label-color);
         position: relative;
-        width:100%;
+        width: 100%;
         display: flex;
         align-items: flex-start;
-        line-height: 1.5;
+        line-height: var(--base-line-height);
 
         &:hover {
-            filter: brightness(0.9);
+            filter: brightness(.9);
         }
 
         &:before {
             content: '';
-            min-width: 20px;
-            height: 20px;
-            border: 1px solid var(--fields-bg-color);
+            min-width: var(--checkbox-size);
+            height: var(--checkbox-size);
+            border: 1px solid var(--checkbox-box-color);
             display: inline-block;
-            border-radius: 2px;
-            margin-right: 8px;
+            border-radius: var(--checkbox-radius);
+            margin-right: var(--space-2);
             vertical-align: text-top;
-            transition: background-color .4s, border-color .4s;
+            transition: background-color var(--duration-slow), border-color var(--duration-slow);
             background-color: transparent;
 
             .checked & {
-                background-color: var(--fields-bg-color);
+                background-color: var(--checkbox-active-color);
             }
         }
 
@@ -53,19 +55,19 @@
             position: absolute;
             top: 0;
             left: 0;
-            min-width: 20px;
-            height: 20px;
+            min-width: var(--checkbox-size);
+            height: var(--checkbox-size);
             background-image: url('@/assets/icons/check-icon.svg');
-            background-size: 20px 16px;
+            background-size: var(--checkbox-size) 16px;
             background-position: center center;
             background-repeat: no-repeat;
             transform: scale(0) rotate(-130deg);
             transition-timing-function: ease-out;
-            transition: transform .2s;
+            transition: transform var(--duration-fast);
             filter: var(--checkbox-icon-filter);
 
             .checked & {
-                transform: scale(1) rotate(0)
+                transform: scale(1) rotate(0);
             }
         }
     }
@@ -76,12 +78,10 @@
 
     &__error {
         position: absolute;
-        top: calc(100% + 4px);
-        left:0;
-        font-size: 12px;
-
+        top: calc(100% + var(--space-1));
+        left: 0;
+        font-size: var(--text-xs);
         color: var(--color-error);
-        font-weight: 700;
-
+        font-weight: var(--font-bold);
     }
 }

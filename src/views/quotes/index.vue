@@ -175,7 +175,7 @@ const drawQuote = () => {
         &:nth-child(2) { animation-delay: .2s }
         &:nth-child(3) { animation-delay: .4s }
 
-        .light-theme & {
+        .light & {
             background-color: var(--color-green)
         }
     }

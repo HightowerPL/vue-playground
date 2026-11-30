@@ -1,105 +1,87 @@
-:root {
-    --font-primary: "Open Sans", serif;
-    --font-secondary: "Bebas Neue", serif;
+// ─────────────────────────────────────────────────────────────────────────────
+//  BASE — element defaults
+//
+//  Resets and bare-element styling only. Token definitions live in
+//  `_tokens.scss` (layer 1) and `_theme.scss` (layer 2).
+// ─────────────────────────────────────────────────────────────────────────────
 
-    --font-bold: 700;
-    --font-normal: 400;
-    --font-light: 300;
-
-    --base-font-weight: var(--font-light);
-    --base-line-height: 1.5;
-    
-    --color-primary: var(--color-black);
-    --color-secondary: var(--color-black);
-    --color-tertiary: var(--color-white);
-
-    --main-bg-color: var(--color-secondary);
-    --main-font-color: var(--color-white);
-
-    --border-radius: 8px;
-
-    --z-10:  10;
-    --z-20:  20;
-    --z-30:  30;
-    --z-sidebar: 100;
-    --z-burger: 110;
-    --z-modal: 200;
-    --z-above-all: 9999;
-
-    --link-color: #646cff;
-    --link-hover-color: #535bf2;
-  }
-
-  .light-theme {
-    --main-bg-color: var(--color-grey-light);
-    --main-font-color: var(--color-black)
-  }
-
-  html {
-    font-family: var(--font-primary);
+html {
+    font-family: var(--base-font-family);
     font-weight: var(--base-font-weight);
     line-height: var(--base-line-height);
-  
-    color-scheme: light dark;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: var(--main-bg-color);
-  
+
+    color: var(--color-text);
+    background-color: var(--color-bg);
+
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
-  }
+}
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: "Bebas Neue", serif;
-    font-weight: 400;
-    font-style: normal;
-  }
-  
-  a {
-    font-weight: 500;
-    color: var(--link-color);
-    text-decoration: inherit;
-  }
-
-  a:hover {
-    color: var(--link-hover-color);
-  }
-  
-  body {
+body {
     margin: 0;
     display: flex;
     place-items: center;
 
     min-width: 320px;
     min-height: 100vh;
-  }
-  
-  h1 {
-    font-size: 3.2em;
+
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-font-weight);
+    font-style: normal;
+}
+
+h1 {
+    font-size: var(--text-3xl);
     line-height: 1.1;
-  }
-  
-  button {
+}
+
+a {
+    font-weight: var(--font-medium);
+    color: var(--link-color);
+    text-decoration: inherit;
+    transition: color var(--duration);
+
+    &:hover {
+        color: var(--link-hover-color);
+    }
+}
+
+strong {
+    font-weight: var(--font-medium);
+}
+
+button {
     border: 1px solid transparent;
     padding: 0.6em 1.2em;
-    font-size: 1em;
-    font-weight: 500;
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
     font-family: inherit;
     cursor: pointer;
-    transition: border-color 0.25s;
-  }
-  
-  input,
-  textarea,
-  select {
+    transition: border-color var(--duration-fast);
+}
+
+input,
+textarea,
+select {
     outline: none;
     background: transparent;
-  }
+}
 
-  #app {  
+#app {
     text-align: center;
-    color: var(--main-font-color);
-    background-color: var(--main-bg-color);
-  }
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+// Gap helpers kept for markup that predates the Tailwind spacing scale.
+.gap-sm { gap: var(--gap-sm) }
+.gap    { gap: var(--gap) }
+.gap-lg { gap: var(--gap-lg) }

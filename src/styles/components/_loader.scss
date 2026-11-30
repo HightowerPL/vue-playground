@@ -1,47 +1,55 @@
+// ── LAYER 3 — LOADER ────────────────────────────────────────────────────────
+
+:root {
+    --loader-size:          var(--space-10);
+    --loader-size-small:    var(--space-7);
+    --loader-ring-width:    3px;
+    --loader-track-color:   var(--color-text);
+    --loader-spinner-color: var(--color-danger);
+    --loader-wrapper-bg:    rgb(var(--rgb-black-light) / .75);
+    --loader-duration:      1s;
+}
+
 .loader {
-    width: 48px;
-    height: 48px;
-    border: 3px solid #FFF;
-    border-radius: 50%;
+    width: var(--loader-size);
+    height: var(--loader-size);
+    border: var(--loader-ring-width) solid var(--loader-track-color);
+    border-radius: var(--radius-full);
     display: inline-block;
     position: relative;
     box-sizing: border-box;
-    animation: rotation 1s linear infinite;
+    animation: rotation var(--loader-duration) linear infinite;
 
     &:after {
-        content: '';  
+        content: '';
         box-sizing: border-box;
         position: absolute;
         left: 50%;
         top: 50%;
         transform: translate(-50%, -50%);
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        border: 3px solid transparent;
-        border-bottom-color: var(--color-rose);
+        width: calc(var(--loader-size) + var(--space-2));
+        height: calc(var(--loader-size) + var(--space-2));
+        border-radius: var(--radius-full);
+        border: var(--loader-ring-width) solid transparent;
+        border-bottom-color: var(--loader-spinner-color);
     }
 
-    &.small {
-        width: 24px;
-        height: 24px;
+    // Variants matching the `color` prop of Loader.vue (and the .btn-* names).
+    &.red    { --loader-spinner-color: var(--color-danger) }
+    &.green  { --loader-spinner-color: var(--color-accent) }
+    &.blue   { --loader-spinner-color: var(--color-info) }
+    &.black  { --loader-spinner-color: var(--color-black) }
 
-        &:after {
-            width: 32px;
-            height: 32px;
-        }
+    &.small {
+        --loader-size: var(--loader-size-small);
     }
 
     &-wrapper {
-        background-color: rgba(40, 52, 70, 0.75);
+        background-color: var(--loader-wrapper-bg);
     }
 }
 
 @keyframes rotation {
-0% {
-    transform: rotate(0deg);
-}
-100% {
-    transform: rotate(360deg);
-}
+    0%   { transform: rotate(0deg) }
+    100% { transform: rotate(360deg) }
 }

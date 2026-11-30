@@ -16,28 +16,34 @@
 
 <style scoped lang="scss">
 .burger {
-    --burger-color: white;
+    --burger-size: var(--space-10);
+    --burger-color: var(--color-text);
+    --burger-hover-color: var(--color-accent);
+    --burger-stroke-width: 6;
+    --burger-duration: 600ms;
+    --burger-ease: cubic-bezier(.4, 0, .2, 1);
+
     position: relative;
-    z-index: var(--z-burger, 1000);
+    z-index: var(--z-burger);
     background-color: transparent;
     border: none;
     cursor: pointer;
     display: flex;
     padding: 0;
-    width: 48px;
-    height: 48px;
+    width: var(--burger-size);
+    height: var(--burger-size);
 
     &:hover {
-        --burger-color: var(--color-green);
+        --burger-color: var(--burger-hover-color);
     }
 
     &__line {
         fill: none;
         stroke: var(--burger-color);
-        stroke-width: 6;
-        transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
-        stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1),
-        stroke 300ms;
+        stroke-width: var(--burger-stroke-width);
+        transition: stroke-dasharray var(--burger-duration) var(--burger-ease),
+        stroke-dashoffset var(--burger-duration) var(--burger-ease),
+        stroke var(--duration);
     }
 
     @media screen and (min-width: 1024px) {
@@ -47,17 +53,17 @@
 
 .line1 {
   stroke-dasharray: 60 207;
-  stroke-width: 6;
+  stroke-width: var(--burger-stroke-width);
 }
 
 .line2 {
   stroke-dasharray: 60 60;
-  stroke-width: 6;
+  stroke-width: var(--burger-stroke-width);
 }
 
 .line3 {
   stroke-dasharray: 60 207;
-  stroke-width: 6;
+  stroke-width: var(--burger-stroke-width);
 }
 
 .opened {
@@ -65,19 +71,19 @@
     .line1 {
         stroke-dasharray: 90 207;
         stroke-dashoffset: -134;
-        stroke-width: 6;
+        stroke-width: var(--burger-stroke-width);
     }
 
     .line2 {
         stroke-dasharray: 1 60;
         stroke-dashoffset: -30;
-        stroke-width: 6;
+        stroke-width: var(--burger-stroke-width);
     }
 
     .line3 {
         stroke-dasharray: 90 207;
         stroke-dashoffset: -134;
-        stroke-width: 6;
+        stroke-width: var(--burger-stroke-width);
     }
 
 }

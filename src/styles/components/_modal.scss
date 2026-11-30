@@ -1,83 +1,83 @@
-:root {
-    --modal-z-index: 9999;
-    --modal-card-bg: var(--color-black);
-    --modal-card-radius: var(--border-radius);
-    
-}
+// ── LAYER 3 — MODAL ─────────────────────────────────────────────────────────
 
-.light-theme {
-  --modal-card-bg: var(--color-white)
+:root {
+    --modal-overlay-z-index: var(--z-overlay);
+    --modal-card-z-index:    var(--z-modal);
+    --modal-overlay-bg:      var(--color-overlay);
+    --modal-card-bg:         var(--color-bg-raised);
+    --modal-card-radius:     var(--radius);
+    --modal-card-padding:    var(--space-7);
 }
 
 .modal {
     position: fixed;
-    z-index: 9998;
+    z-index: var(--modal-overlay-z-index);
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--modal-overlay-bg);
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    transition: opacity 0.3s ease;
-    padding: 24px 16px;
+    transition: opacity var(--duration) ease;
+    padding: var(--space-7) var(--space-4);
     overflow-y: auto;
 
     @media screen and (min-width: 1200px) {
-      align-items: center;
+        align-items: center;
     }
 
-  &__card {
-    position: relative;
-    z-index: 20;
-    padding: 24px;
-    background-color: var(--modal-card-bg);
-    transition: all 0.3s ease;
-    overflow: hidden;
-    overflow-y: auto;
-    height: auto;
-    border-radius: var(--modal-card-radius)
-  }
-
-  &__close {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    z-index: 10;
-    padding: 6px 8px;
-    margin: 0;
-    transition: opacity .3s;
-
-    &:hover {
-      opacity: .5;
+    &__card {
+        position: relative;
+        z-index: var(--modal-card-z-index);
+        padding: var(--modal-card-padding);
+        background-color: var(--modal-card-bg);
+        transition: all var(--duration) ease;
+        overflow: hidden;
+        overflow-y: auto;
+        height: auto;
+        border-radius: var(--modal-card-radius);
     }
-  }
+
+    &__close {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: var(--z-10);
+        padding: 6px var(--space-2);
+        margin: 0;
+        transition: opacity var(--duration);
+
+        &:hover {
+            opacity: .5;
+        }
+    }
 }
 
-// Animation
+// ── transition ──────────────────────────────────────────────────────────────
 .modal-enter-from,
 .modal-leave-to {
-  opacity: 0;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transition: opacity var(--duration) ease, transform var(--duration) ease;
 
-  .modal__card {
-    transform: translateY(20px);
-  }
+    .modal__card {
+        transform: translateY(var(--space-6));
+    }
 }
 
 .modal-enter-active,
 .modal-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity var(--duration) ease, transform var(--duration) ease;
 }
 
 .modal-enter-to,
 .modal-leave-from {
-  opacity: 1;
+    opacity: 1;
 
-  .modal__card {
-    transform: translateY(0);
-  }
+    .modal__card {
+        transform: translateY(0);
+    }
 }

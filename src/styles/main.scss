@@ -2,25 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-@import './global/_variables.scss';
-@import './global/_fonts.scss';
-@import './global/_base.scss';
-@import './global/_form.scss';
+// ── Design tokens ───────────────────────────────────────────────────────────
+// 1. primitives  — raw palette + scales (single source of truth)
+// 2. semantics   — roles + theme overrides (the only theme-aware layer)
+// 3. components  — per-component tokens, built on the semantics
+@import './global/tokens';
+@import './global/theme';
 
-@import './utils/_helpers.scss';
+@import './global/fonts';
+@import './global/transitions';
+@import './global/base';
 
-@import './layout/_section.scss';
-@import './components/_container.scss';
+@import './utils/helpers';
+@import './layout/section';
 
-@import './components/_loader.scss';
-@import './components/_button.scss';
-@import './components/_checkbox.scss';
-@import './components/_card.scss';
-@import './components/_burger.scss';
-@import './components/_sidebar.scss';
-@import './components/_roster-table.scss';
-@import './components/_modal.scss';
-@import './components/_table.scss';
-
-
-
+// ── Boilerplate components ──────────────────────────────────────────────────
+@import './components/container';
+@import './components/loader';
+@import './components/button';
+@import './components/checkbox';
+@import './components/form';
+@import './components/card';
+@import './components/sidebar';
+@import './components/modal';
+@import './components/table';

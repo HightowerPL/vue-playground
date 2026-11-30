@@ -166,16 +166,16 @@ onMounted(() => {
     }
 
     &::-webkit-scrollbar-track {
-        background: var(--color-black-light, #2d3748);
+        background: var(--color-bg-raised);
     }
 
     &::-webkit-scrollbar-thumb {
-        background: var(--color-green, #14B8A6);
-        border-radius: 4px;
+        background: var(--color-accent);
+        border-radius: var(--radius-sm);
     }
 
     &::-webkit-scrollbar-thumb:hover {
-        background: var(--color-green-dark, #0d9488);
+        background: var(--color-accent-hover);
     }
 }
 

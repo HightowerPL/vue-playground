@@ -18,7 +18,7 @@
       <router-link
         v-if="snackbar.getButtonUrl"
         :to="snackbar.getButtonUrl"
-        class="py-2 px-3 ml-2 text-sm text-mainBlue focus:outline-none bg-white rounded-sm border border-white focus:z-10 focus:ring-2 focus:ring-gray-200 dark:focus:ring-gray-700"
+        class="py-2 px-3 ml-2 text-sm text-blue focus:outline-none bg-white rounded-sm border border-white focus:z-10 focus:ring-2 focus:ring-line"
       >
         <span>View {{ snackbar.getOperationType }}</span>
       </router-link>
@@ -49,20 +49,26 @@
       }
     })
 
+    // Semantic tokens rather than palette names, so repointing
+    // --color-success in the theme editor recolours the bar too.
     const snackbarBgClass = computed(() => {
       switch (snackbar.getType) {
         case 'success':
-          return 'bg-green'
+          return 'bg-success'
+        case 'warning':
+          return 'bg-warning'
         case 'error':
-          return 'bg-rose'
+          return 'bg-danger'
         default:
-          return 'bg-blue'
+          return 'bg-info'
       }
     });
     const operationMsg = computed(() => {
       switch (snackbar.getType) {
         case 'success':
           return 'successful'
+        case 'warning':
+          return 'warning'
         case 'error':
           return 'error'
         default:
@@ -76,7 +82,7 @@
         position: fixed;
         top: 40px;
         left: 50%;
-        z-index: 99;
+        z-index: var(--z-snackbar);
         width: auto;
         max-width:720px;
         padding: 16px 48px 20px 24px;

@@ -1,9 +1,6 @@
-:root {
-    --container-width: 92%;
-    --container-sm-max-width: 1024px;
-    --container-max-width: 1280px;
-    --container-lg-max-width: 1560px;
-}
+// ── LAYER 3 — CONTAINER ─────────────────────────────────────────────────────
+// Widths live in `_tokens.scss` so Tailwind's `container` can read the same
+// values.
 
 .container {
     width: var(--container-width);
@@ -14,6 +11,7 @@
         @extend .container;
         max-width: var(--container-sm-max-width);
     }
+
     &-lg {
         @extend .container;
         max-width: var(--container-lg-max-width);
@@ -21,8 +19,7 @@
 
     &-fluid {
         margin: 0 auto;
-        width: calc(100% - 3rem);
+        width: calc(100% - var(--space-10));
         max-width: none;
     }
-
 }

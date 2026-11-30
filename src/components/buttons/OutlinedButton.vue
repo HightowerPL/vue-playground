@@ -3,7 +3,7 @@
         type="button"
         class="btn btn--outlined"
         :disabled="isLoading"
-        :class="`border-${color} hover:bg-${color} ${small ? 'btn--small' : ''} ${full ? 'w-full' : ''}`"
+        :class="`btn-${color} ${small ? 'btn--small' : ''} ${full ? 'w-full' : ''}`"
         >
           <span 
             class="btn__inner"

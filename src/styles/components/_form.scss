@@ -1,0 +1,138 @@
+// ── LAYER 3 — FORM FIELDS ───────────────────────────────────────────────────
+//
+// Almost every field token resolves through a semantic token, so it adapts to
+// the theme on its own — only the handful that genuinely differ between light
+// and dark are repeated in the `.light` block at the bottom.
+
+:root {
+    // ── base field ──────────────────────────────────────────────────────────
+    --fields-border-width:      1px;
+    --fields-border-radius:     var(--radius);
+    --fields-border-color:      transparent;
+    --fields-border-color-error: var(--color-danger);
+    --fields-border-style:      solid;
+    --fields-border:            var(--fields-border-width) var(--fields-border-style) var(--fields-border-color);
+    --fields-bg-color:          var(--color-bg);
+    --fields-bg-color-dark:     rgb(var(--rgb-pure-black) / .25);
+    --fields-placeholder-color: var(--color-text-muted);
+    --fields-font-color:        var(--color-text);
+    --fields-font-weight:       var(--font-normal);
+    --fields-padding:           var(--space-3);
+    --fields-font-size:         var(--text-sm);
+
+    // ── label ───────────────────────────────────────────────────────────────
+    --fields-label-font-family:    var(--font-display);
+    // The display face has one weight (400) and `font-synthesis` is off, so
+    // asking for bold here did nothing. Swap this the day the face changes.
+    --fields-label-weight:         var(--font-normal);
+    --fields-label-font-color:     var(--color-accent);
+    --fields-label-font-transform: none;
+    --fields-label-margin-bottom:  var(--space-1);
+
+    // ── select box ──────────────────────────────────────────────────────────
+    --select-box-select-bg:        var(--fields-bg-color);
+    --select-box-select-color:     var(--color-text);
+    --select-box-select-border:    var(--fields-border);
+    --select-box-dropdown-color:   var(--color-accent);
+    // The native option list is drawn by the OS, so it stays light in both themes.
+    --select-box-option-bg:         var(--color-white);
+    --select-box-option-font-color: var(--color-black);
+    --select-box-option-hover-bg:   var(--color-grey-light);
+
+    // ── multibox ────────────────────────────────────────────────────────────
+    --multibox-bg-color:          var(--fields-bg-color);
+    --multibox-border:            var(--fields-border);
+    --multibox-font-color:        var(--fields-font-color);
+    --multibox-font-size:         var(--fields-font-size);
+    --multibox-placeholder-color: var(--fields-placeholder-color);
+    --multibox-search-bg-color:   var(--fields-bg-color);
+    --multibox-search-focus-border-color: var(--color-info);
+
+    --multibox-dropdown-bg-color:             var(--color-bg);
+    --multibox-dropdown-font-color:           var(--color-text);
+    --multibox-dropdown-border:               var(--fields-border);
+    --multibox-dropdown-option-hover-bg-color: var(--fields-bg-color-dark);
+
+    --multibox-tile-bg-color:         var(--color-accent);
+    --multibox-tile-font-color:       var(--color-accent-contrast);
+    --multibox-tile-remove-hover-color: var(--color-danger);
+
+    --multibox-footer-border-top-color: var(--color-accent);
+    --multibox-footer-btn-color:        var(--color-info);
+    --multibox-footer-btn-hover-color:  var(--color-danger);
+    --multibox-footer-btn-font-color:   var(--color-white);
+}
+
+.light {
+    // Labels are the one field token whose role flips: an accent on dark,
+    // plain body text on light.
+    --fields-label-font-color: var(--color-text);
+}
+
+.form {
+
+    &__input,
+    &__textarea,
+    &__select {
+        color: var(--fields-font-color);
+        border: var(--fields-border-width) var(--fields-border-style) var(--fields-border-color);
+        border-radius: var(--fields-border-radius);
+        background-color: var(--fields-bg-color);
+        font-size: var(--fields-font-size);
+        font-weight: var(--fields-font-weight);
+        padding: var(--fields-padding);
+
+        &::placeholder {
+            opacity: .5;
+            color: var(--fields-placeholder-color);
+            font-size: var(--fields-font-size);
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__select {
+        position: relative;
+        appearance: none;
+        background: url('@/assets/icons/dropdown-icon.svg');
+        background-color: var(--fields-bg-color);
+        background-repeat: no-repeat;
+        background-position: right var(--space-3) center;
+        background-size: var(--space-7) var(--space-7);
+        padding-right: var(--space-10);
+
+        &::placeholder {
+            color: var(--fields-placeholder-color);
+        }
+
+        option {
+            color: var(--select-box-option-font-color);
+        }
+    }
+
+    &__label {
+        display: block;
+        font-family: var(--fields-label-font-family);
+        font-weight: var(--fields-label-weight);
+        color: var(--fields-label-font-color);
+        font-size: var(--fields-font-size);
+        margin-bottom: var(--fields-label-margin-bottom);
+        text-transform: var(--fields-label-font-transform);
+    }
+}
+
+.error {
+    color: var(--color-error);
+    font-size: var(--text-xs);
+    margin-top: var(--space-1);
+    font-family: var(--font-body);
+    font-weight: var(--font-normal);
+    text-align: left;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    transition: all var(--duration) ease-in-out;
+    z-index: var(--z-base);
+}

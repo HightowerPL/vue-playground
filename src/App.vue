@@ -21,8 +21,3 @@ const layout = computed(
   () => `${currentRoute.value.meta.layout || defaultLayout}-layout`
 );
 </script>
-
-<style lang="scss">
-@use "@/styles/transitions";
-
-</style>
