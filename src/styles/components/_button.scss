@@ -85,6 +85,7 @@ button:active {
     &-black  { --btn-bg-color: var(--color-black) }
     &-accent  { --btn-bg-color: var(--color-accent) }
     &-info   { --btn-bg-color: var(--color-info) }
+    &-warning { --btn-bg-color: var(--color-warning) }
 
     &__inner {
         position: relative;

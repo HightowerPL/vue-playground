@@ -1,43 +1,97 @@
 import { defineStore } from 'pinia';
 
-interface snackBarType {
+export type SnackbarType = 'success' | 'warning' | 'error' | 'info';
+export type SnackbarVariant = 'solid' | 'soft';
+export type SnackbarPosition =
+  | 'top-left' | 'top-center' | 'top-right'
+  | 'bottom-left' | 'bottom-center' | 'bottom-right';
+
+export interface SnackbarOptions {
   content: string | object,
-  type: string,
-  operationType: string | null,
+  /** Unknown values fall back to 'info'. */
+  type: SnackbarType | string,
+  /** When set, the bar shows a bold title above the message. */
+  operationType?: string | null,
+  /** When set, the bar shows a link to this route. */
   buttonUrl?: string,
+  buttonLabel?: string,
+  /** Milliseconds before it hides itself; 0 keeps it until dismissed. */
   timeout?: number,
+  variant?: SnackbarVariant,
 }
 
+export interface Snackbar {
+  id: number,
+  content: string,
+  type: SnackbarType,
+  operationType: string,
+  buttonUrl: string,
+  buttonLabel: string,
+  timeout: number,
+  variant: SnackbarVariant,
+}
+
+export const SNACKBAR_TYPES: SnackbarType[] = ['success', 'warning', 'error', 'info'];
+export const DEFAULT_TIMEOUT = 8000;
+/** Older bars are dropped once the stack grows past this. */
+export const MAX_SNACKBARS = 5;
+
+let nextId = 1;
+
+const normaliseType = (type: string): SnackbarType =>
+  (SNACKBAR_TYPES as string[]).includes(type) ? type as SnackbarType : 'info';
+
+// The bar owns its own countdown (SnackbarItem.vue) so it can pause it on
+// hover; the store only keeps the list. That also means a new bar can never
+// be closed early by an older bar's timer.
 export const useSnackbar = defineStore('snackbar', {
   state: () => ({
-    isSnackbarOpen: false,
-    content: '',
-    type: 'success',
-    operationType: 'Submit',
-    buttonUrl: '',
-    timeout: 8000,
+    items: [] as Snackbar[],
+    position: 'top-center' as SnackbarPosition,
   }),
   getters: {
-    isOpen: (state) => state.isSnackbarOpen,
-    getContent: (state) => state.content,
-    getType: (state) => state.type,
-    getOperationType: (state) => state.operationType,
-    getButtonUrl: (state) => state.buttonUrl,
-    getTimeout: (state) => state.timeout,
+    isOpen: (state) => state.items.length > 0,
+    /** The newest bar — kept so older callers reading single values still work. */
+    latest: (state): Snackbar | undefined => state.items[state.items.length - 1],
+    getType(): SnackbarType | '' { return this.latest?.type ?? '' },
+    getContent(): string { return this.latest?.content ?? '' },
+    getOperationType(): string { return this.latest?.operationType ?? '' },
+    getButtonUrl(): string { return this.latest?.buttonUrl ?? '' },
+    getTimeout(): number { return this.latest?.timeout ?? DEFAULT_TIMEOUT },
   },
   actions: {
-    show(data: snackBarType) {
-      this.isSnackbarOpen = true
-      this.content = typeof data.content === 'object' ? Object.values(data.content).join(' ') : data.content,
-      this.type = data.type
-      this.operationType = data.operationType ?? ''
-      this.buttonUrl = data.buttonUrl ?? ''
-      this.timeout = data.timeout ?? 8000
+    show(data: SnackbarOptions): number {
+      const id = nextId++;
+      const operationType = data.operationType ?? '';
 
-      setTimeout(() => this.hide(), this.timeout)
+      this.items.push({
+        id,
+        content: typeof data.content === 'object'
+          ? Object.values(data.content).join(' ')
+          : data.content,
+        type: normaliseType(data.type),
+        operationType,
+        buttonUrl: data.buttonUrl ?? '',
+        buttonLabel: data.buttonLabel ?? (operationType ? `View ${operationType}` : 'View'),
+        timeout: Math.max(0, data.timeout ?? DEFAULT_TIMEOUT),
+        variant: data.variant ?? 'solid',
+      });
+
+      if (this.items.length > MAX_SNACKBARS) {
+        this.items.splice(0, this.items.length - MAX_SNACKBARS);
+      }
+      return id;
     },
-    hide() {
-      this.isSnackbarOpen = false
+    /** Closes one bar, or every bar when called without an id. */
+    hide(id?: number) {
+      if (id === undefined) {
+        this.items = [];
+        return;
+      }
+      this.items = this.items.filter(item => item.id !== id);
+    },
+    setPosition(position: SnackbarPosition) {
+      this.position = position;
     },
   }
 })
