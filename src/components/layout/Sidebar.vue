@@ -9,22 +9,21 @@
         </div>
         <div class="sidebar__body">
 
-            <div v-for="item in items" :key="item.id" class="mt-6">
+            <div v-for="group in PAGE_GROUPS" :key="group.name" class="mt-6">
 
-                <p class="uppercase font-bold  text-green px-4 mb-4">{{ item.name }}</p>
+                <p class="uppercase font-bold  text-green px-4 mb-4">{{ group.name }}</p>
 
-                <ul class="sidebar__nav mb-6" v-if="item.subitems && item.subitems.length > 0">
-                    <li v-for="subitem in item.subitems" :key="subitem.id" class="sidebar__nav-item">
+                <ul class="sidebar__nav mb-6" v-if="group.pages.length > 0">
+                    <li v-for="page in group.pages" :key="page.path" class="sidebar__nav-item">
                         <router-link
-                            data-n="PRODUCTS"
                             class="sidebar__nav-link"
-                            :to="subitem.path"
+                            :to="page.path"
                         >
                             <OhVueIcon
                                 class="sidebar__icon"
-                                :name="subitem.icon"
+                                :name="page.icon"
                             />
-                            {{ subitem.name }}
+                            {{ page.name }}
                         </router-link>
                     </li>
                 </ul>
@@ -59,32 +58,12 @@ import { ref, watch } from 'vue';
 import { useGlobalStore } from '@/store/global.ts';
 import { storeToRefs } from 'pinia';
 import Toggle from '@/components/fields/Toggle.vue';
+import { PAGE_GROUPS } from '@/router/pages';
 
 const globalStore = useGlobalStore();
 const { isSidebarOpen, isDarkMode } = storeToRefs(globalStore);
 
 const sidebarIsDarkMode = ref(isDarkMode.value);
-
-const items = ref([
-    { 
-        id: 1, 
-        name: 'General',
-        path: '',
-        subitems: [
-            { id: 110, name: 'Home', path: '/', icon: 'ri-home-5-fill' },
-            { id: 216, name: 'To do', path: '/todolist', icon: 'co-todoist' },
-            { id: 227, name: 'Snackbar', path: '/snack', icon: 'fa-flag' },
-            { id: 234, name: 'Cats', path: '/cats', icon: 'fa-cat' },
-            { id: 248, name: 'Form', path: '/form', icon: 'si-formstack' },
-            { id: 259, name: 'Products', path: '/products', icon: 'io-cart-sharp' },
-            { id: 260, name: 'Quotes', path: '/quotes', icon: 'bi-chat-left-quote-fill' },
-            { id: 261, name: 'Data', path: '/data', icon: 'bi-table' },
-            { id: 262, name: 'Components', path: '/components', icon: 'bi-puzzle-fill' },
-        ]
-    },
-]);
-
-
 
 watch(sidebarIsDarkMode, () => {
     globalStore.toggleDarkMode()
