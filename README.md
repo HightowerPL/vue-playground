@@ -15,10 +15,10 @@ Grouped the same way as in the sidebar.
 | | **Snackbar** | Stacking notifications with icons, a countdown that pauses on hover, swipe to dismiss, two styles and six positions, plus a live code generator for the current settings. |
 | | **Form** | vee-validate + yup schema validation across the project's custom fields, including an image drop zone. |
 | | **Quotes** | A quote slideshow that advances on its own, with a progress bar and pause. |
+| | **Components** | The component library: design tokens, buttons, form fields, data display and feedback, each with a live preview, API table and code snippet. |
 | Live data | **Products** | A product grid from [Fake Store API](https://fakestoreapi.com/) with category, price and rating filters and sorting. |
 | | **Cats** | An endless gallery from [The Cat API](https://thecatapi.com/) with a lightbox and favourites kept in the browser. |
 | | **Data** | Users from [DummyJSON](https://dummyjson.com/docs/users) in a sortable, searchable table that switches to virtual scrolling for long lists. |
-| Design system | **Components** | The component library: design tokens, buttons, form fields, data display and feedback, each with a live preview, API table and code snippet. |
 
 ## Features
 

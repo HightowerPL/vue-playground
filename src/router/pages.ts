@@ -36,7 +36,7 @@ export const PAGE_GROUPS: PageGroup[] = [
     },
     {
         name: 'UI & interactions',
-        description: 'Local state, transitions and feedback — no network needed.',
+        description: 'Interactive pages and the component library — all local, no network needed.',
         pages: [
             {
                 name: 'To do',
@@ -66,6 +66,13 @@ export const PAGE_GROUPS: PageGroup[] = [
                 description: 'A slideshow of quotes that changes on its own, with a progress bar and pause.',
                 tags: ['Timers'],
             },
+            {
+                name: 'Components',
+                path: '/components',
+                icon: 'bi-puzzle-fill',
+                description: 'The component library: design tokens, buttons, form fields, data display and feedback, each with a live preview, API table and code.',
+                tags: ['Design tokens', 'Docs'],
+            },
         ],
     },
     {
@@ -92,19 +99,6 @@ export const PAGE_GROUPS: PageGroup[] = [
                 icon: 'bi-table',
                 description: 'Users in a sortable, searchable table that switches to virtual scrolling for long lists.',
                 tags: ['DummyJSON', 'DataTable'],
-            },
-        ],
-    },
-    {
-        name: 'Design system',
-        description: 'The building blocks the other pages are made of.',
-        pages: [
-            {
-                name: 'Components',
-                path: '/components',
-                icon: 'bi-puzzle-fill',
-                description: 'The component library: design tokens, buttons, form fields, data display and feedback, each with a live preview, API table and code.',
-                tags: ['Design tokens', 'Docs'],
             },
         ],
     },
