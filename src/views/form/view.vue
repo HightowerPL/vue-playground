@@ -1,5 +1,5 @@
 <template>
-    <div class="max-w-[640px] w-11/12 mx-auto py-8">
+    <div class="max-w-[640px] w-full mx-auto py-8">
 
         <PageHeader
             class="mb-9"

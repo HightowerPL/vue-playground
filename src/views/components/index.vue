@@ -66,12 +66,14 @@ const current = computed(() => findSection((route.params.slug as string) || defa
     width: 100%;
     max-width: 1320px;
     margin: 0 auto;
-    padding: var(--space-8) var(--space-6) var(--space-13);
+    // Side padding only on desktop; below it the layout gutter applies.
+    padding: var(--space-8) 0 var(--space-13);
     text-align: left;
 
     @media screen and (min-width: 1024px) {
         grid-template-columns: var(--library-nav-width) minmax(0, 1fr);
         align-items: start;
+        padding-inline: var(--space-6);
     }
 
     &__nav {

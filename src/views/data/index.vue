@@ -145,8 +145,12 @@ onMounted(fetchUsers);
 .data-view {
     display: grid;
     gap: var(--space-7);
-    padding: var(--space-7);
+    padding: var(--space-7) 0;
     text-align: left;
+
+    @media (min-width: 1024px) {
+        padding: var(--space-7);
+    }
 
     @media (min-width: 1280px) {
         padding: var(--space-10) var(--space-8);

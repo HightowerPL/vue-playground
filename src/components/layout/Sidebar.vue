@@ -1,5 +1,7 @@
 <template>
     <nav class="sidebar"
+        id="sidebar"
+        aria-label="Main"
         :class="[ isSidebarOpen ? 'opened' : '' ]"
     >
         <div class="sidebar__header">

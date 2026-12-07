@@ -22,4 +22,12 @@
         width: calc(100% - var(--space-10));
         max-width: none;
     }
+
+    // Below desktop, DefaultLayout's <main> supplies the side gutter.
+    @media screen and (max-width: 1023px) {
+        &,
+        &-fluid {
+            width: 100%;
+        }
+    }
 }

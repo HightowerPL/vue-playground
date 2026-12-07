@@ -1,5 +1,5 @@
 <template>
-    <div class="relative flex flex-col gap-8 items-center justify-center p-8 w-full h-full ">
+    <div class="relative flex flex-col gap-8 items-center justify-center py-8 lg:px-8 w-full h-full">
 
         <div class="w-1/2 h-1/2 flex items-center justify-center">
             <Transition name="fade-up" mode="out-in">

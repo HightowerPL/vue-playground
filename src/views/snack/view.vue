@@ -1,5 +1,5 @@
 <template>
-    <div class="snack-page flex flex-col justify-start w-full max-w-[1000px] mx-auto py-8">
+    <div class="snack-page flex flex-col justify-start w-full max-w-[1000px] mx-auto py-8 lg:px-7 xl:px-0">
         <PageHeader
             class="mb-9"
             title="Snackbar"

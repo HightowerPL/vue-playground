@@ -59,5 +59,10 @@ const ordered = computed(() =>
         width: auto;
         transform: none;
     }
+
+    // Below the mobile top bar, which would otherwise cover them.
+    @media (max-width: 1023px) {
+        &--top { top: calc(var(--topbar-height) + var(--space-3)); }
+    }
 }
 </style>
