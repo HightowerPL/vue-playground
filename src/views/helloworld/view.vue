@@ -30,25 +30,35 @@
         <!-- ── pages ──────────────────────────────────────────────────────── -->
         <section class="home__section" aria-labelledby="home-pages">
             <h2 id="home-pages" class="home__heading">What's inside</h2>
-            <ul class="home__pages">
-                <li v-for="page in pages" :key="page.path">
-                    <router-link :to="page.path" class="page-card">
-                        <span class="page-card__icon" aria-hidden="true">
-                            <OhVueIcon :name="page.icon" />
-                        </span>
-                        <span class="page-card__body">
-                            <span class="page-card__title">
-                                {{ page.name }}
-                                <span class="page-card__arrow" aria-hidden="true">→</span>
+
+            <div
+                v-for="group in groups"
+                :key="group.name"
+                class="home__group"
+            >
+                <h3 class="home__group-title">{{ group.name }}</h3>
+                <p v-if="group.description" class="home__group-text">{{ group.description }}</p>
+
+                <ul class="home__pages">
+                    <li v-for="page in group.pages" :key="page.path">
+                        <router-link :to="page.path" class="page-card">
+                            <span class="page-card__icon" aria-hidden="true">
+                                <OhVueIcon :name="page.icon" />
                             </span>
-                            <span class="page-card__text">{{ page.description }}</span>
-                            <span class="page-card__tags">
-                                <span v-for="tag in page.tags" :key="tag" class="page-card__tag">{{ tag }}</span>
+                            <span class="page-card__body">
+                                <span class="page-card__title">
+                                    {{ page.name }}
+                                    <span class="page-card__arrow" aria-hidden="true">→</span>
+                                </span>
+                                <span class="page-card__text">{{ page.description }}</span>
+                                <span class="page-card__tags">
+                                    <span v-for="tag in page.tags" :key="tag" class="page-card__tag">{{ tag }}</span>
+                                </span>
                             </span>
-                        </span>
-                    </router-link>
-                </li>
-            </ul>
+                        </router-link>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <!-- ── stack ──────────────────────────────────────────────────────── -->
@@ -64,12 +74,14 @@
 <script setup lang="ts">
 import { OhVueIcon } from 'oh-vue-icons';
 import { useGlobalStore } from '@/store/global';
-import { PAGES } from '@/router/pages';
+import { PAGE_GROUPS } from '@/router/pages';
 
 const globalStore = useGlobalStore();
 
-// Every page except this one.
-const pages = PAGES.filter(page => page.path !== '/');
+// Every group, minus this page — and minus a group left empty without it.
+const groups = PAGE_GROUPS
+    .map(group => ({ ...group, pages: group.pages.filter(page => page.path !== '/') }))
+    .filter(group => group.pages.length > 0);
 
 const STACK = [
     'Vue 3.5', 'TypeScript', 'Pinia', 'Vue Router', 'Tailwind CSS',
@@ -137,6 +149,29 @@ const STACK = [
         font-family: var(--font-display);
         font-size: var(--text-lg);
         letter-spacing: .03em;
+    }
+
+    &__group + &__group {
+        margin-top: var(--space-8);
+    }
+
+    &__group-title {
+        font-size: var(--text-sm);
+        font-weight: var(--font-bold);
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+    }
+
+    &__group-text {
+        margin-top: var(--space-1);
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+    }
+
+    &__group-title + &__pages,
+    &__group-text + &__pages {
+        margin-top: var(--space-4);
     }
 
     &__pages {

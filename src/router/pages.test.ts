@@ -20,8 +20,14 @@ describe('PAGES', () => {
     }
   })
 
-  it('puts every page in the sidebar', () => {
-    const grouped = PAGE_GROUPS.flatMap(group => group.pages)
-    expect(grouped).toEqual(expect.arrayContaining(PAGES))
+  it('has no empty or unnamed groups', () => {
+    for (const group of PAGE_GROUPS) {
+      expect(group.name).not.toBe('')
+      expect(group.pages.length, group.name).toBeGreaterThan(0)
+    }
+  })
+
+  it('lists pages in group order', () => {
+    expect(PAGES).toEqual(PAGE_GROUPS.flatMap(group => group.pages))
   })
 })

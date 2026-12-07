@@ -9,11 +9,11 @@
         </div>
         <div class="sidebar__body">
 
-            <div v-for="group in PAGE_GROUPS" :key="group.name" class="mt-6">
+            <div v-for="group in PAGE_GROUPS" :key="group.name" class="mt-6 first:mt-4">
 
-                <p class="uppercase font-bold  text-green px-4 mb-4">{{ group.name }}</p>
+                <p class="uppercase font-bold text-xs tracking-widest text-green px-4 mb-3">{{ group.name }}</p>
 
-                <ul class="sidebar__nav mb-6" v-if="group.pages.length > 0">
+                <ul class="sidebar__nav" v-if="group.pages.length > 0">
                     <li v-for="page in group.pages" :key="page.path" class="sidebar__nav-item">
                         <router-link
                             class="sidebar__nav-link"
