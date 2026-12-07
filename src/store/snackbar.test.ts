@@ -7,11 +7,11 @@ describe('useSnackbar', () => {
     setActivePinia(createPinia())
   })
 
-  it('starts empty and centred at the top', () => {
+  it('starts empty in the top right corner', () => {
     const store = useSnackbar()
     expect(store.items).toEqual([])
     expect(store.isOpen).toBe(false)
-    expect(store.position).toBe('top-center')
+    expect(store.position).toBe('top-right')
   })
 
   it('stacks bars instead of replacing them', () => {
@@ -45,6 +45,12 @@ describe('useSnackbar', () => {
     const store = useSnackbar()
     store.show({ content: 'x', type: 'success', operationType: 'order', buttonUrl: '/orders' })
     expect(store.latest?.buttonLabel).toBe('View order')
+  })
+
+  it("labels a callback action 'Undo' by default", () => {
+    const store = useSnackbar()
+    store.show({ content: 'x', type: 'info', onAction: () => {} })
+    expect(store.latest?.buttonLabel).toBe('Undo')
   })
 
   it(`keeps at most ${MAX_SNACKBARS}, dropping the oldest`, () => {

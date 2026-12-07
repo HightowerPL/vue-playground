@@ -35,6 +35,14 @@
             >
                 {{ item.buttonLabel }}
             </router-link>
+            <button
+                v-else-if="item.onAction"
+                type="button"
+                class="snackbar__action"
+                @click="runAction"
+            >
+                {{ item.buttonLabel }}
+            </button>
         </div>
 
         <button
@@ -87,6 +95,11 @@ const TITLES: Record<SnackbarType, string> = {
     warning: 'Warning',
     info:    'Info',
 };
+
+function runAction() {
+    props.item.onAction?.();
+    emit('dismiss');
+}
 
 const isUrgent = computed(() => props.item.type === 'error' || props.item.type === 'warning');
 
@@ -259,6 +272,9 @@ function onPointerUp() {
         padding: var(--space-1) var(--space-3);
         border: 1px solid currentColor;
         border-radius: var(--radius-full);
+        background-color: transparent;
+        font-family: inherit;
+        line-height: inherit;
         font-size: var(--text-xs);
         font-weight: var(--font-bold);
         letter-spacing: .04em;

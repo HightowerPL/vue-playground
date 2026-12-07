@@ -115,10 +115,11 @@ const loaderApi: PropSpec[] = [
 const snackbarApi: PropSpec[] = [
     { name: 'show({ content, type, operationType?, buttonUrl?, buttonLabel?, timeout?, variant? })', type: 'store action → id', description: 'Adds a bar to the stack and returns its id. At most 5 are kept; the oldest is dropped.' },
     { name: 'hide(id?)', type: 'store action', description: 'Closes one bar, or all of them when called without an id.' },
-    { name: 'setPosition(position)', type: 'store action', description: "'top' | 'bottom' + '-left' | '-center' | '-right'. Default 'top-center'." },
+    { name: 'setPosition(position)', type: 'store action', description: "'top' | 'bottom' + '-left' | '-center' | '-right'. Default 'top-right'." },
     { name: 'type', type: "'success' | 'warning' | 'error' | 'info'", description: 'Picks the icon and the semantic colour token; unknown values fall back to info.' },
     { name: 'operationType', type: 'string | null', description: 'When set, a bold title is shown above the message.' },
     { name: 'buttonUrl', type: 'string', description: 'When set, renders a router-link (labelled by buttonLabel) that also closes the bar.' },
+    { name: 'onAction', type: '() => void', description: "Without buttonUrl, renders a button (default label 'Undo') that runs the callback and closes the bar." },
     { name: 'timeout', type: 'number', default: '8000', description: 'Milliseconds before it hides itself; 0 keeps it until dismissed.' },
     { name: 'variant', type: "'solid' | 'soft'", default: "'solid'", description: 'Solid colour fill, or a raised surface with a coloured edge.' },
 ];

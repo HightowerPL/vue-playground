@@ -15,6 +15,8 @@ export interface SnackbarOptions {
   /** When set, the bar shows a link to this route. */
   buttonUrl?: string,
   buttonLabel?: string,
+  /** When set (and no buttonUrl), the bar shows a button that runs this and closes. */
+  onAction?: () => void,
   /** Milliseconds before it hides itself; 0 keeps it until dismissed. */
   timeout?: number,
   variant?: SnackbarVariant,
@@ -27,12 +29,14 @@ export interface Snackbar {
   operationType: string,
   buttonUrl: string,
   buttonLabel: string,
+  onAction?: () => void,
   timeout: number,
   variant: SnackbarVariant,
 }
 
 export const SNACKBAR_TYPES: SnackbarType[] = ['success', 'warning', 'error', 'info'];
 export const DEFAULT_TIMEOUT = 8000;
+export const DEFAULT_POSITION: SnackbarPosition = 'top-right';
 /** Older bars are dropped once the stack grows past this. */
 export const MAX_SNACKBARS = 5;
 
@@ -47,7 +51,7 @@ const normaliseType = (type: string): SnackbarType =>
 export const useSnackbar = defineStore('snackbar', {
   state: () => ({
     items: [] as Snackbar[],
-    position: 'top-center' as SnackbarPosition,
+    position: DEFAULT_POSITION as SnackbarPosition,
   }),
   getters: {
     isOpen: (state) => state.items.length > 0,
@@ -72,7 +76,9 @@ export const useSnackbar = defineStore('snackbar', {
         type: normaliseType(data.type),
         operationType,
         buttonUrl: data.buttonUrl ?? '',
-        buttonLabel: data.buttonLabel ?? (operationType ? `View ${operationType}` : 'View'),
+        buttonLabel: data.buttonLabel
+          ?? (data.onAction && !data.buttonUrl ? 'Undo' : operationType ? `View ${operationType}` : 'View'),
+        onAction: data.onAction,
         timeout: Math.max(0, data.timeout ?? DEFAULT_TIMEOUT),
         variant: data.variant ?? 'solid',
       });

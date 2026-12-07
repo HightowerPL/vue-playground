@@ -66,6 +66,17 @@ describe('SnackbarItem', () => {
     expect(wrapper.emitted('dismiss')).toHaveLength(1)
   })
 
+  it('runs the action callback and closes', async () => {
+    const onAction = vi.fn()
+    const wrapper = mountItem(make({ onAction, buttonLabel: 'Undo' }))
+    const action = wrapper.find('button.snackbar__action')
+
+    expect(action.text()).toBe('Undo')
+    await action.trigger('click')
+    expect(onAction).toHaveBeenCalledOnce()
+    expect(wrapper.emitted('dismiss')).toHaveLength(1)
+  })
+
   it('announces errors and warnings as alerts', () => {
     expect(mountItem(make({ type: 'error' })).attributes('role')).toBe('alert')
     expect(mountItem(make({ type: 'info' })).attributes('role')).toBe('status')

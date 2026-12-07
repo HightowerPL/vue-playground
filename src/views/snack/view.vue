@@ -1,5 +1,5 @@
 <template>
-    <div class="snack-page flex flex-col justify-start w-custom max-w-[1000px] mx-auto py-8">
+    <div class="snack-page flex flex-col justify-start w-full max-w-[1000px] mx-auto py-8">
         <PageHeader
             class="mb-9"
             title="Snackbar"
@@ -148,6 +148,7 @@ import Toggle from '@/components/fields/Toggle.vue';
 import SnackbarItem from '@/components/snackbar/SnackbarItem.vue';
 import {
     useSnackbar,
+    DEFAULT_POSITION,
     type Snackbar,
     type SnackbarOptions,
     type SnackbarPosition,
@@ -242,7 +243,7 @@ const code = computed(() => {
         `import { useSnackbar } from '@/store/snackbar';`,
         ``,
         `const snackbar = useSnackbar();`,
-        ...(snackbar.position !== 'top-center'
+        ...(snackbar.position !== DEFAULT_POSITION
             ? [``, `snackbar.setPosition(${quote(snackbar.position)});`]
             : []),
         ``,
