@@ -2,7 +2,7 @@
     <!-- Mobile-only top bar: the sidebar is off-canvas below 1024px and this
          burger is the way to open it. -->
     <header class="topbar">
-        <router-link to="/" class="topbar__brand">PORTAL</router-link>
+        <router-link to="/" class="topbar__brand">V3P</router-link>
 
         <BurgerButton
             :class="[ isSidebarOpen ? 'opened' : '' ]"

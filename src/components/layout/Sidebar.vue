@@ -5,7 +5,7 @@
         :class="[ isSidebarOpen ? 'opened' : '' ]"
     >
         <div class="sidebar__header">
-            <h1 class="text-2xl font-bold">PORTAL</h1>
+            <h1 class="text-2xl font-bold">V3P</h1>
         </div>
         <div class="sidebar__body">
 
